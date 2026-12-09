@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>KOPI: Secawan Idea, Sejuta Bicara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        cafe: {
+                            ink: '#3E2723',
+                            woodDark: '#4E342E',
+                            woodMid: '#8D5524',
+                            woodLight: '#C68B59',
+                            cream: '#FFF8E7',
+                            creamWarm: '#F5E4C8',
+                            pistachio: '#CBECC0',
+                            pistachioDark: '#2D6A32',
+                            butter: '#FFE89E',
+                            butterDark: '#8C5800',
+                            strawberry: '#FBCAD3',
+                            strawberryDark: '#9E2A3F',
+                            milk: '#C9EBFF',
+                            milkDark: '#1E568A',
+                            lavender: '#E5D4FF',
+                            lavenderDark: '#5B2C8E',
+                            apron: '#6E3E22',
+                            hijab: '#C49A84'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sokongan 100dvh & Kawasan Selamat Telefon Pintar */
+        html, body {
+            min-height: 100dvh;
+            background-color: #E8CAA4;
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(255, 248, 231, 0.78) 0%, transparent 45%),
+                radial-gradient(circle at 82% 82%, rgba(198, 139, 89, 0.38) 0%, transparent 50%),
+                repeating-linear-gradient(90deg, rgba(141, 85, 36, 0.08) 0px, rgba(141, 85, 36, 0.08) 28px, transparent 28px, transparent 56px);
+            color: #3E2723;
+            overflow-x: hidden;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Bingkai & Kad Gaya 2D Kawaii Cozy Cafe */
+        .kawaii-frame {
+            border: 4px solid #3E2723;
+            box-shadow: 0 9px 0 #3E2723, 0 14px 28px rgba(62, 39, 35, 0.28);
+        }
+
+        .kawaii-card {
+            border: 3.5px solid #3E2723;
+            box-shadow: 0 5px 0 #3E2723;
+            min-height: 44px;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+        }
+        .kawaii-card:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 8px 0 #3E2723;
+        }
+        .kawaii-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3E2723;
+        }
+
+        /* Butang Kayu Utama (MULA / TERUS KE CABARAN) */
+        .wood-btn-pill {
+            background: linear-gradient(180deg, #C68B59 0%, #8D5524 55%, #5C3515 100%);
+            border: 4px solid #3E2723;
+            box-shadow: 0 6px 0 #3E2723, inset 0 3px 2px rgba(255, 248, 231, 0.5);
+            color: #FFFFFF;
+            text-shadow: 0 2px 0 #3E2723;
+            min-height: 48px;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+        }
+        .wood-btn-pill:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 9px 0 #3E2723, inset 0 3px 3px rgba(255, 248, 231, 0.65);
+        }
+        .wood-btn-pill:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #3E2723;
+        }
+
+        /* Butang Bulat Kayu Kembali & Menu Utama (Minimum 48x48px) */
+        .round-wood-btn {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            min-height: 48px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 30%, #C68B59 0%, #8D5524 65%, #4E342E 100%);
+            border: 3.5px solid #3E2723;
+            box-shadow: 0 4px 0 #3E2723, inset 0 0 0 3px #FFF8E7;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .round-wood-btn:hover { transform: scale(1.09) rotate(-4deg); }
+        .round-wood-btn:active { transform: scale(0.95); }
+
+        /* Animasi Hidup Kafe */
+        @keyframes screenFadeZoom {
+            0% { opacity: 0; transform: scale(0.97) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .screen-enter { animation: screenFadeZoom 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes pulseGentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .btn-pulse-live { animation: pulseGentle 2s ease-in-out infinite; }
+
+        @keyframes steamRise {
+            0% { opacity: 0; transform: translateY(6px) scale(0.85); }
+            45% { opacity: 0.92; }
+            100% { opacity: 0; transform: translateY(-22px) scale(1.18); }
+        }
+        .steam-wisp { animation: steamRise 2.4s ease-out infinite; }
+        .steam-wisp-2 { animation-delay: 0.8s; }
+
+        @keyframes lampSway {
+            0%, 100% { transform: rotate(-2.2deg); }
+            50% { transform: rotate(2.2deg); }
+        }
+        .lamp-swing { transform-origin: top center; animation: lampSway 3.8s ease-in-out infinite; }
+
+        @keyframes vineSway {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(2.5deg) translateY(2px); }
+        }
+        .vine-animate { transform-origin: top center; animation: vineSway 3.4s ease-in-out infinite; }
+
+        @keyframes baristaWave {
+            0%, 100% { transform: rotate(0deg); }
+            30% { transform: rotate(-16deg); }
+            60% { transform: rotate(8deg); }
+        }
+        .barista-arm-wave { transform-origin: 104px 162px; animation: baristaWave 2.1s ease-in-out infinite; }
+
+        @keyframes kawaiiBlink {
+            0%, 91%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .kawaii-eyes { transform-origin: center; animation: kawaiiBlink 4s infinite; }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow { animation: spinSlow 14s linear infinite; }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(440px) rotate(360deg); opacity: 0; }
+        }
+        .confetti-item { animation: confettiFall 3.8s linear infinite; }
+
+        /* Equalizer Gelombang Suara */
+        @keyframes eqWave {
+            0%, 100% { height: 22%; }
+            50% { height: 95%; }
+        }
+        .eq-bar { width: 4px; border-radius: 99px; background: #FB7185; height: 22%; }
+        .rec-active .eq-bar { animation: eqWave 0.52s ease-in-out infinite; }
+        .rec-active .eq-bar:nth-child(2) { animation-delay: 0.1s; }
+        .rec-active .eq-bar:nth-child(3) { animation-delay: 0.2s; }
+        .rec-active .eq-bar:nth-child(4) { animation-delay: 0.08s; }
+        .rec-active .eq-bar:nth-child(5) { animation-delay: 0.28s; }
+        .rec-active .eq-bar:nth-child(6) { animation-delay: 0.15s; }
+    </style>
+</head>
+<body class="flex flex-col justify-between antialiased selection:bg-cafe-butter selection:text-cafe-ink">
+
+    <!-- ===================================================================== -->
+    <!-- BAR STATUS HUD ATAS (PEMASA, KEMAJUAN K-O-P-I, BINTANG & TOGOL BUNYI) -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-cafe-woodDark border-b-4 border-cafe-ink px-3 sm:px-6 py-2 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Profil Kafe & Status Mod -->
+            <button onclick="playCafeBell(); navigateTo(1)" class="min-h-[40px] flex items-center gap-2 bg-cafe-ink/90 border-2 border-cafe-woodLight rounded-2xl px-3 py-1 cursor-pointer hover:border-amber-300 transition">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-display font-bold text-xs sm:text-sm text-amber-300">KAFE KOPI</span>
+                <span id="hud-mode-label" class="text-[11px] font-bold text-cafe-creamWarm border-l border-cafe-woodMid pl-2">Barista Utama</span>
+            </button>
+
+            <!-- Jam Kafe & Penunjuk Cawan K-O-P-I -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="bg-cafe-cream border-2 border-cafe-ink rounded-2xl px-3 py-1 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-cafe-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+                    </svg>
+                    <span id="hud-timer" class="font-display font-bold text-xs sm:text-sm text-cafe-ink">08:00 PG</span>
+                </div>
+
+                <div class="flex items-center gap-1 bg-cafe-ink border-2 border-cafe-woodMid rounded-2xl px-2 py-1">
+                    <span class="hidden sm:inline text-[10px] font-bold text-cafe-creamWarm mr-1">KOPI:</span>
+                    <span id="hud-step-K" class="w-6 h-6 rounded-lg bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs flex items-center justify-center border border-cafe-woodMid">K</span>
+                    <span id="hud-step-O" class="w-6 h-6 rounded-lg bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs flex items-center justify-center border border-cafe-woodMid">O</span>
+                    <span id="hud-step-P" class="w-6 h-6 rounded-lg bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs flex items-center justify-center border border-cafe-woodMid">P</span>
+                    <span id="hud-step-I" class="w-6 h-6 rounded-lg bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs flex items-center justify-center border border-cafe-woodMid">I</span>
+                </div>
+            </div>
+
+            <!-- Tabung Bintang & Togol Audio -->
+            <div class="flex items-center gap-2">
+                <div class="bg-cafe-ink border-2 border-amber-400 rounded-2xl px-3 py-1 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                    <span id="hud-score" class="font-display font-bold text-xs sm:text-sm text-amber-300">0</span>
+                </div>
+
+                <button onclick="toggleSound()" class="min-h-[40px] bg-cafe-butter hover:bg-amber-200 text-cafe-ink border-2 border-cafe-ink rounded-xl px-3 py-1 font-display font-bold text-xs flex items-center gap-1 cursor-pointer transition" title="Togol Bunyi Kafe">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                    <span id="hud-sound-txt">Bunyi</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KANDUNGAN UTAMA 8 SKRIN STORYBOARD (INLINE SVG & RESPONSIF PENUH)     -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow flex items-center justify-center p-2.5 sm:p-5">
+        <div class="w-full max-w-6xl">
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 1: SELAMAT DATANG KE KAFE KOPI (HADAPAN KEDAI & BARISTA)    -->
+            <!-- ================================================================= -->
+            <section id="screen-1" class="screen-enter kawaii-frame rounded-3xl overflow-hidden bg-gradient-to-b from-[#FCE6C9] via-[#FFF8E7] to-[#E4BE94] relative">
+                <div class="relative w-full">
+                    <svg class="w-full h-auto block" viewBox="0 0 960 440" fill="none">
+                        <!-- Dinding & Tingkap Kaca -->
+                        <rect x="0" y="0" width="960" height="440" fill="#F6DEC0"/>
+                        <rect x="35" y="95" width="230" height="240" rx="14" fill="#C9EBFF" stroke="#3E2723" stroke-width="5"/>
+                        <line x1="150" y1="95" x2="150" y2="335" stroke="#6E3E22" stroke-width="8"/>
+                        <line x1="35" y1="215" x2="265" y2="215" stroke="#6E3E22" stroke-width="8"/>
+
+                        <rect x="695" y="95" width="230" height="240" rx="14" fill="#FFF3D6" stroke="#3E2723" stroke-width="5"/>
+                        <line x1="810" y1="95" x2="810" y2="335" stroke="#6E3E22" stroke-width="8"/>
+                        <line x1="695" y1="215" x2="925" y2="215" stroke="#6E3E22" stroke-width="8"/>
+
+                        <!-- Bingkai Pintu Kayu Terbuka -->
+                        <rect x="315" y="130" width="330" height="245" fill="#7D4622" stroke="#3E2723" stroke-width="5"/>
+                        <rect x="340" y="255" width="280" height="115" fill="#C68B59" stroke="#3E2723" stroke-width="4"/>
+                        <rect x="495" y="195" width="95" height="60" rx="8" fill="#D1D5DB" stroke="#3E2723" stroke-width="3.5"/>
+                        <path d="M275 125L325 140V375L275 390V125Z" fill="#9E5B2E" stroke="#3E2723" stroke-width="4.5"/>
+                        <path d="M685 125L635 140V375L685 390V125Z" fill="#9E5B2E" stroke="#3E2723" stroke-width="4.5"/>
+
+                        <!-- Papan Hitam Cawan Kopi -->
+                        <rect x="712" y="160" width="84" height="84" rx="8" fill="#2E2927" stroke="#4E342E" stroke-width="4"/>
+                        <path d="M735 198H772V214C772 223 764 229 753.5 229C743 229 735 223 735 214V198Z" stroke="#FFF8E7" stroke-width="3"/>
+                        <path class="steam-wisp" d="M750 190C750 183 756 181 756 175" stroke="#FFF8E7" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- Rak Pastri Kaca -->
+                        <rect x="815" y="215" width="115" height="115" rx="12" fill="#E0F2FE" fill-opacity="0.85" stroke="#3E2723" stroke-width="4"/>
+                        <path d="M832 262C840 242 864 242 872 262H832Z" fill="#F59E0B" stroke="#3E2723" stroke-width="2.5"/>
+                        <path d="M880 262C888 242 912 242 920 262H880Z" fill="#F59E0B" stroke="#3E2723" stroke-width="2.5"/>
+                        <line x1="820" y1="265" x2="925" y2="265" stroke="#3E2723" stroke-width="3"/>
+                        <path d="M832 308C840 288 864 288 872 308H832Z" fill="#FBBF24" stroke="#3E2723" stroke-width="2.5"/>
+                        <path d="M880 308C888 288 912 288 920 308H880Z" fill="#FBBF24" stroke="#3E2723" stroke-width="2.5"/>
+
+                        <!-- Awning Berjalur Coklat-Krim -->
+                        <g>
+                            <rect x="0" y="0" width="960" height="72" fill="#7D4622"/>
+                            <rect x="65" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <rect x="195" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <rect x="325" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <rect x="455" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <rect x="585" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <rect x="715" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <rect x="845" y="0" width="65" height="72" fill="#FFF8E7"/>
+                            <path d="M0 72C0 88 32 88 32 72C32 88 65 88 65 72C65 88 97 88 97 72C97 88 130 88 130 72C130 88 162 88 162 72C162 88 195 88 195 72C195 88 227 88 227 72C227 88 260 88 260 72C260 88 292 88 292 72C292 88 325 88 325 72C325 88 357 88 357 72C357 88 390 88 390 72C390 88 422 88 422 72C422 88 455 88 455 72C455 88 487 88 487 72C487 88 520 88 520 72C520 88 552 88 552 72C552 88 585 88 585 72C585 88 617 88 617 72C617 88 650 88 650 72C650 88 682 88 682 72C682 88 715 88 715 72C715 88 747 88 747 72C747 88 780 88 780 72C780 88 812 88 812 72C812 88 845 88 845 72C845 88 877 88 877 72C877 88 910 88 910 72C910 88 960 88 960 72" fill="#4E342E" stroke="#3E2723" stroke-width="4"/>
+                        </g>
+
+                        <!-- Lampu Gantung Berayun Lembut -->
+                        <g class="lamp-swing" style="transform-origin: 225px 72px;">
+                            <line x1="225" y1="72" x2="225" y2="122" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M198 145C198 128 252 128 252 145H198Z" fill="#4E342E" stroke="#3E2723" stroke-width="3.5"/>
+                            <circle cx="225" cy="148" r="10" fill="#FDE047"/>
+                        </g>
+                        <g class="lamp-swing" style="transform-origin: 735px 72px; animation-delay: 0.9s;">
+                            <line x1="735" y1="72" x2="735" y2="122" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M708 145C708 128 762 128 762 145H708Z" fill="#4E342E" stroke="#3E2723" stroke-width="3.5"/>
+                            <circle cx="735" cy="148" r="10" fill="#FDE047"/>
+                        </g>
+
+                        <!-- Pokok Menjalar Hijau -->
+                        <g class="vine-animate" style="transform-origin: 50px 0px;">
+                            <path d="M40 0C35 55 55 95 45 145" stroke="#3F6212" stroke-width="4"/>
+                            <ellipse cx="32" cy="45" rx="14" ry="8" transform="rotate(-25 32 45)" fill="#84CC16" stroke="#3E2723" stroke-width="2.5"/>
+                            <ellipse cx="56" cy="72" rx="14" ry="8" transform="rotate(25 56 72)" fill="#A3E635" stroke="#3E2723" stroke-width="2.5"/>
+                            <ellipse cx="34" cy="105" rx="14" ry="8" transform="rotate(-20 34 105)" fill="#65A30D" stroke="#3E2723" stroke-width="2.5"/>
+                        </g>
+                        <g class="vine-animate" style="transform-origin: 915px 0px; animation-delay: 0.8s;">
+                            <path d="M915 0C922 65 900 110 912 165" stroke="#3F6212" stroke-width="4"/>
+                            <ellipse cx="928" cy="50" rx="14" ry="8" transform="rotate(25 928 50)" fill="#84CC16" stroke="#3E2723" stroke-width="2.5"/>
+                            <ellipse cx="902" cy="84" rx="14" ry="8" transform="rotate(-25 902 84)" fill="#A3E635" stroke="#3E2723" stroke-width="2.5"/>
+                            <ellipse cx="926" cy="122" rx="14" ry="8" transform="rotate(20 926 122)" fill="#65A30D" stroke="#3E2723" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- Papan Tanda Kayu Utama KOPI -->
+                        <g transform="translate(275, 42)">
+                            <path class="steam-wisp" d="M195 28C195 16 208 12 208 2" stroke="#FFF8E7" stroke-width="5" stroke-linecap="round"/>
+                            <path class="steam-wisp steam-wisp-2" d="M214 26C214 14 226 10 226 0" stroke="#FFF8E7" stroke-width="4.5" stroke-linecap="round"/>
+                            <ellipse cx="152" cy="55" rx="22" ry="11" transform="rotate(-25 152 55)" fill="#84CC16" stroke="#3E2723" stroke-width="3.5"/>
+                            <ellipse cx="258" cy="55" rx="22" ry="11" transform="rotate(25 258 55)" fill="#84CC16" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M168 35H242V56C242 74 226 86 205 86C184 86 168 74 168 56V35Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="4.5"/>
+                            <path d="M242 43H252C259 43 263 48 263 54C263 60 259 65 252 65H242" stroke="#3E2723" stroke-width="4.5"/>
+                            <ellipse cx="205" cy="35" rx="35" ry="9" fill="#C68B59" stroke="#3E2723" stroke-width="3"/>
+                            <ellipse cx="164" cy="76" rx="13" ry="9" transform="rotate(-25 164 76)" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+                            <ellipse cx="248" cy="76" rx="13" ry="9" transform="rotate(25 248 76)" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+
+                            <rect x="25" y="74" width="360" height="112" rx="46" fill="#FFF8E7" stroke="#3E2723" stroke-width="5.5"/>
+                            <rect x="36" y="83" width="338" height="94" rx="38" fill="#F6D5A8" stroke="#8D5524" stroke-width="3.5"/>
+                            <ellipse cx="64" cy="130" rx="12" ry="8" transform="rotate(-30 64 130)" fill="#6E3E22" stroke="#3E2723" stroke-width="3"/>
+                            <ellipse cx="346" cy="130" rx="12" ry="8" transform="rotate(30 346 130)" fill="#6E3E22" stroke="#3E2723" stroke-width="3"/>
+                            <text x="205" y="156" text-anchor="middle" fill="#4E342E" stroke="#3E2723" stroke-width="3" font-family="Fredoka, sans-serif" font-weight="700" font-size="76" letter-spacing="4">KOPI</text>
+                        </g>
+
+                        <!-- Lantai Kafe -->
+                        <rect x="0" y="375" width="960" height="65" fill="#D4A373" stroke="#3E2723" stroke-width="4.5"/>
+                        <rect x="355" y="388" width="250" height="36" rx="8" fill="#B87238" stroke="#3E2723" stroke-width="3.5"/>
+
+                        <!-- Pasu Pokok Kiri -->
+                        <g>
+                            <circle cx="52" cy="312" r="34" fill="#84CC16" stroke="#3E2723" stroke-width="4"/>
+                            <circle cx="32" cy="326" r="24" fill="#65A30D" stroke="#3E2723" stroke-width="3.5"/>
+                            <circle cx="72" cy="326" r="24" fill="#A3E635" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M26 342H78L72 415H32L26 342Z" fill="#E7C6A5" stroke="#3E2723" stroke-width="4"/>
+                        </g>
+
+                        <!-- Watak Barista Bertudung Coklat Lembut & Beret Coklat -->
+                        <g transform="translate(88, 138)">
+                            <g class="barista-arm-wave">
+                                <path d="M104 162C132 145 148 128 158 112" stroke="#FFF8E7" stroke-width="22" stroke-linecap="round"/>
+                                <path d="M104 162C132 145 148 128 158 112" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="162" cy="108" r="14" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                            </g>
+
+                            <path d="M35 145C35 130 105 130 105 145L118 295H22L35 145Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="4.5"/>
+                            <path d="M40 154H100L112 295H28L40 154Z" fill="#6E3E22" stroke="#3E2723" stroke-width="4"/>
+                            <circle cx="48" cy="166" r="4" fill="#FBBF24" stroke="#3E2723" stroke-width="2"/>
+                            <circle cx="92" cy="166" r="4" fill="#FBBF24" stroke="#3E2723" stroke-width="2"/>
+                            <path d="M58 205H82V218C82 225 76 230 70 230C64 230 58 225 58 218V205Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="2.5"/>
+                            <path d="M67 198C67 193 71 192 71 188" stroke="#FFF8E7" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Tudung Coklat Lembut -->
+                            <path d="M14 92C14 42 126 42 126 92C126 135 112 162 70 162C28 162 14 135 14 92Z" fill="#C49A84" stroke="#3E2723" stroke-width="4.5"/>
+                            <circle cx="72" cy="96" r="38" fill="#FDE2CE" stroke="#3E2723" stroke-width="4"/>
+                            <!-- Topi Beret Coklat -->
+                            <path d="M12 66C10 34 62 14 106 24C132 30 138 50 124 62C96 52 44 54 12 66Z" fill="#5C3515" stroke="#3E2723" stroke-width="4.5"/>
+
+                            <g class="kawaii-eyes">
+                                <ellipse cx="57" cy="96" rx="6.5" ry="8" fill="#3E2723"/>
+                                <circle cx="55" cy="93" r="2.5" fill="#FFFFFF"/>
+                                <ellipse cx="89" cy="96" rx="6.5" ry="8" fill="#3E2723"/>
+                                <circle cx="87" cy="93" r="2.5" fill="#FFFFFF"/>
+                            </g>
+                            <ellipse cx="47" cy="107" rx="6" ry="3.5" fill="#FCA5A5" opacity="0.8"/>
+                            <ellipse cx="98" cy="107" rx="6" ry="3.5" fill="#FCA5A5" opacity="0.8"/>
+                            <path d="M64 112C68 120 79 120 83 112Z" fill="#F43F5E" stroke="#3E2723" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- Meja Kafe Kanan -->
+                        <g transform="translate(690, 295)">
+                            <ellipse cx="145" cy="75" rx="115" ry="26" fill="#C68B59" stroke="#3E2723" stroke-width="4.5"/>
+                            <rect x="130" y="98" width="30" height="48" fill="#7D4622" stroke="#3E2723" stroke-width="4"/>
+                            <path class="steam-wisp" d="M88 32C88 20 98 16 98 6" stroke="#FFF8E7" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="95" cy="68" rx="34" ry="9" fill="#FFF8E7" stroke="#3E2723" stroke-width="3"/>
+                            <path d="M70 42H120V58C120 67 110 72 95 72C80 72 70 67 70 58V42Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                            <ellipse cx="95" cy="42" rx="23" ry="6" fill="#B87238"/>
+                            <rect x="165" y="42" width="36" height="30" rx="5" fill="#FFF8E7" stroke="#3E2723" stroke-width="3"/>
+                            <circle cx="175" cy="30" r="7" fill="#FBCAD3" stroke="#3E2723" stroke-width="2"/>
+                            <circle cx="192" cy="28" r="7" fill="#FBCAD3" stroke="#3E2723" stroke-width="2"/>
+                            <circle cx="183" cy="22" r="7" fill="#FFE89E" stroke="#3E2723" stroke-width="2"/>
+                        </g>
+                    </svg>
+
+                    <!-- Butang Utama MULA -->
+                    <div class="sm:absolute sm:inset-x-0 sm:bottom-12 flex flex-col items-center justify-center px-4 py-4 sm:py-0">
+                        <button onclick="playCafeBell(); navigateTo(2)" class="wood-btn-pill btn-pulse-live px-12 sm:px-16 py-3.5 sm:py-4 rounded-full font-display font-bold text-2xl sm:text-4xl tracking-wider flex items-center gap-3 cursor-pointer">
+                            <span>▶</span>
+                            <span>MULA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Slogan & Info DSKP -->
+                <div class="bg-cafe-ink text-cafe-cream px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t-4 border-cafe-woodMid">
+                    <div class="text-center sm:text-left">
+                        <span class="font-display text-lg sm:text-xl font-bold text-amber-300 block">KOPI: “Secawan Idea, Sejuta Bicara”</span>
+                        <span class="text-xs text-cafe-creamWarm">Simulasi Permainan Barista Kemahiran Bertutur Bahasa Melayu (DSKP Tingkatan 1–5)</span>
+                    </div>
+                    <button onclick="playClick(); openIntroModal()" class="kawaii-card bg-cafe-butter text-cafe-ink font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-2xl shrink-0 cursor-pointer">
+                        Pengenalan & Objektif PdP
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 2: MENU UTAMA (2 PAPAN TANDA KAYU BERAYUN LEMBUT)           -->
+            <!-- ================================================================= -->
+            <section id="screen-2" class="hidden screen-enter kawaii-frame rounded-3xl overflow-hidden bg-gradient-to-b from-[#FCE6C9] via-[#FFF8E7] to-[#DFB484] relative p-4 sm:p-8">
+                <div class="flex items-center justify-between mb-2 relative z-20">
+                    <button onclick="playClick(); navigateTo(1)" class="round-wood-btn" title="Kembali ke Skrin Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+                    <button onclick="playClick(); navigateTo(1)" class="round-wood-btn" title="Laman Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="max-w-4xl mx-auto text-center mb-6">
+                    <svg class="w-full max-w-2xl mx-auto h-auto mb-2" viewBox="0 0 680 185" fill="none">
+                        <g class="lamp-swing" style="transform-origin: 120px 0px;">
+                            <line x1="120" y1="0" x2="120" y2="42" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M88 68C88 48 152 48 152 68H88Z" fill="#F59E0B" stroke="#3E2723" stroke-width="3.5"/>
+                            <circle cx="120" cy="70" r="10" fill="#FEF08A"/>
+                        </g>
+                        <g class="lamp-swing" style="transform-origin: 560px 0px; animation-delay: 0.7s;">
+                            <line x1="560" y1="0" x2="560" y2="42" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M528 68C528 48 592 48 592 68H528Z" fill="#F59E0B" stroke="#3E2723" stroke-width="3.5"/>
+                            <circle cx="560" cy="70" r="10" fill="#FEF08A"/>
+                        </g>
+                        <g transform="translate(155, 16)">
+                            <path class="steam-wisp" d="M178 24C178 14 188 11 188 2" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="142" cy="45" rx="18" ry="9" transform="rotate(-25 142 45)" fill="#84CC16" stroke="#3E2723" stroke-width="3"/>
+                            <ellipse cx="228" cy="45" rx="18" ry="9" transform="rotate(25 228 45)" fill="#84CC16" stroke="#3E2723" stroke-width="3"/>
+                            <path d="M155 28H215V46C215 60 202 70 185 70C168 70 155 60 155 46V28Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                            <rect x="25" y="62" width="320" height="96" rx="40" fill="#FFF8E7" stroke="#3E2723" stroke-width="5"/>
+                            <rect x="34" y="70" width="302" height="80" rx="33" fill="#F6D5A8" stroke="#8D5524" stroke-width="3"/>
+                            <text x="185" y="132" text-anchor="middle" fill="#4E342E" stroke="#3E2723" stroke-width="2.5" font-family="Fredoka, sans-serif" font-weight="700" font-size="64" letter-spacing="4">KOPI</text>
+                        </g>
+                    </svg>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-cafe-ink">Menu Utama Kafe KOPI</h2>
+                    <p class="text-xs sm:text-sm text-cafe-woodDark font-semibold mt-1">Pilih papan menu di bawah untuk mempelajari formula K-O-P-I atau memulakan cabaran barista.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto pb-4">
+                    <button onclick="playClick(); navigateTo(3)" class="kawaii-card lamp-swing bg-cafe-pistachio rounded-3xl p-6 sm:p-8 text-center cursor-pointer">
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white border-3 border-cafe-ink flex items-center justify-center shadow">
+                            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+                                <path d="M6 12C12 10 19 11 24 14C29 11 36 10 42 12V36C36 34 29 35 24 38C19 35 12 34 6 36V12Z" fill="#FFE89E" stroke="#3E2723" stroke-width="3"/>
+                                <line x1="24" y1="14" x2="24" y2="38" stroke="#3E2723" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-cafe-pistachioDark text-white font-display text-xs font-bold mb-2">SKRIN 3</span>
+                        <h3 class="font-display text-3xl font-bold text-cafe-ink mb-2">PANDUAN</h3>
+                        <p class="text-xs sm:text-sm text-cafe-woodDark leading-relaxed">
+                            Pelajari 4 cawan formula <strong>K-O-P-I</strong> berwap, peraturan Mod Individu & Kumpulan, serta contoh skrip lengkap.
+                        </p>
+                    </button>
+
+                    <button onclick="playCafeBell(); navigateTo(4)" class="kawaii-card lamp-swing bg-cafe-strawberry rounded-3xl p-6 sm:p-8 text-center cursor-pointer" style="animation-delay: 0.6s;">
+                        <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white border-3 border-cafe-ink flex items-center justify-center shadow">
+                            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+                                <rect x="8" y="16" width="32" height="18" rx="9" fill="#C9EBFF" stroke="#3E2723" stroke-width="3"/>
+                                <line x1="16" y1="22" x2="16" y2="28" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="13" y1="25" x2="19" y2="25" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="31" cy="23" r="2.2" fill="#9E2A3F"/>
+                                <circle cx="35" cy="27" r="2.2" fill="#2D6A32"/>
+                            </svg>
+                        </div>
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-cafe-strawberryDark text-white font-display text-xs font-bold mb-2">SKRIN 4</span>
+                        <h3 class="font-display text-3xl font-bold text-cafe-ink mb-2">CABARAN</h3>
+                        <p class="text-xs sm:text-sm text-cafe-woodDark leading-relaxed">
+                            Pilih mod <strong>Individu</strong> atau <strong>Kumpulan</strong> dan bancuh hujah lisan menggunakan mikrofon kaunter!
+                        </p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 3: PANDUAN PERMAINAN, 4 CAWAN KOPI & PERATURAN MOD          -->
+            <!-- ================================================================= -->
+            <section id="screen-3" class="hidden screen-enter kawaii-frame rounded-3xl overflow-hidden bg-gradient-to-b from-[#8D5524] via-[#A66538] to-[#5C3515] p-4 sm:p-7">
+                <div class="flex items-center justify-between mb-3">
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn" title="Kembali ke Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+                    <div class="bg-cafe-cream border-3 border-cafe-ink px-5 py-1.5 rounded-full shadow">
+                        <span class="font-display font-bold text-base sm:text-xl text-cafe-ink">Rak Formula KOPI</span>
+                    </div>
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn" title="Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 4 Cawan Kopi Pastel di Rak Kayu -->
+                <div class="bg-[#4E342E]/75 border-4 border-cafe-ink rounded-3xl p-4 sm:p-6 mb-4 relative">
+                    <p class="text-center text-xs sm:text-sm text-amber-200 font-bold mb-4">
+                        Klik pada setiap cawan kopi berwap di bawah untuk melihat penerangan & contoh skrip lisan:
+                    </p>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                        <button onclick="playClick(); selectFormulaCup('K')" id="cup-card-K" class="kawaii-card bg-cafe-cream rounded-3xl p-3 sm:p-4 text-center ring-4 ring-amber-400 cursor-pointer">
+                            <svg class="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 130 120" fill="none">
+                                <path class="steam-wisp" d="M55 24C55 14 64 10 64 2" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                                <path class="steam-wisp steam-wisp-2" d="M72 22C72 12 80 8 80 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                                <ellipse cx="65" cy="98" rx="46" ry="11" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                                <path d="M28 40H102V68C102 86 86 96 65 96C44 96 28 86 28 68V40Z" fill="#FFE89E" stroke="#3E2723" stroke-width="4"/>
+                                <path d="M102 48H110C117 48 121 53 121 60C121 67 117 72 110 72H102" stroke="#3E2723" stroke-width="4"/>
+                                <ellipse cx="65" cy="40" rx="35" ry="9" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M65 44C59 40 58 36 62 35.5C64 35 65 37 65 37C65 37 66 35 68 35.5C72 36 71 40 65 44Z" fill="#FFF8E7"/>
+                                <text x="65" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="32">K</text>
+                            </svg>
+                            <span class="font-display font-bold text-xs sm:text-base text-cafe-ink block">Kemukakan Pendapat</span>
+                        </button>
+
+                        <button onclick="playClick(); selectFormulaCup('O')" id="cup-card-O" class="kawaii-card bg-cafe-cream rounded-3xl p-3 sm:p-4 text-center cursor-pointer">
+                            <svg class="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 130 120" fill="none">
+                                <path class="steam-wisp" d="M55 24C55 14 64 10 64 2" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                                <path class="steam-wisp steam-wisp-2" d="M72 22C72 12 80 8 80 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                                <ellipse cx="65" cy="98" rx="46" ry="11" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                                <path d="M28 40H102V68C102 86 86 96 65 96C44 96 28 86 28 68V40Z" fill="#CBECC0" stroke="#3E2723" stroke-width="4"/>
+                                <path d="M102 48H110C117 48 121 53 121 60C121 67 117 72 110 72H102" stroke="#3E2723" stroke-width="4"/>
+                                <ellipse cx="65" cy="40" rx="35" ry="9" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M65 44C59 40 58 36 62 35.5C64 35 65 37 65 37C65 37 66 35 68 35.5C72 36 71 40 65 44Z" fill="#FFF8E7"/>
+                                <text x="65" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="32">O</text>
+                            </svg>
+                            <span class="font-display font-bold text-xs sm:text-base text-cafe-ink block">Olah Alasan</span>
+                        </button>
+
+                        <button onclick="playClick(); selectFormulaCup('P')" id="cup-card-P" class="kawaii-card bg-cafe-cream rounded-3xl p-3 sm:p-4 text-center cursor-pointer">
+                            <svg class="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 130 120" fill="none">
+                                <path class="steam-wisp" d="M55 24C55 14 64 10 64 2" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                                <path class="steam-wisp steam-wisp-2" d="M72 22C72 12 80 8 80 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                                <ellipse cx="65" cy="98" rx="46" ry="11" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                                <path d="M28 40H102V68C102 86 86 96 65 96C44 96 28 86 28 68V40Z" fill="#FBCAD3" stroke="#3E2723" stroke-width="4"/>
+                                <path d="M102 48H110C117 48 121 53 121 60C121 67 117 72 110 72H102" stroke="#3E2723" stroke-width="4"/>
+                                <ellipse cx="65" cy="40" rx="35" ry="9" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M65 44C59 40 58 36 62 35.5C64 35 65 37 65 37C65 37 66 35 68 35.5C72 36 71 40 65 44Z" fill="#FFF8E7"/>
+                                <text x="65" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="32">P</text>
+                            </svg>
+                            <span class="font-display font-bold text-xs sm:text-base text-cafe-ink block">Perincikan Contoh</span>
+                        </button>
+
+                        <button onclick="playClick(); selectFormulaCup('I')" id="cup-card-I" class="kawaii-card bg-cafe-cream rounded-3xl p-3 sm:p-4 text-center cursor-pointer">
+                            <svg class="w-24 h-24 sm:w-32 sm:h-32 mx-auto" viewBox="0 0 130 120" fill="none">
+                                <path class="steam-wisp" d="M55 24C55 14 64 10 64 2" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                                <path class="steam-wisp steam-wisp-2" d="M72 22C72 12 80 8 80 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                                <ellipse cx="65" cy="98" rx="46" ry="11" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                                <path d="M28 40H102V68C102 86 86 96 65 96C44 96 28 86 28 68V40Z" fill="#C9EBFF" stroke="#3E2723" stroke-width="4"/>
+                                <path d="M102 48H110C117 48 121 53 121 60C121 67 117 72 110 72H102" stroke="#3E2723" stroke-width="4"/>
+                                <ellipse cx="65" cy="40" rx="35" ry="9" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M65 44C59 40 58 36 62 35.5C64 35 65 37 65 37C65 37 66 35 68 35.5C72 36 71 40 65 44Z" fill="#FFF8E7"/>
+                                <text x="65" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="32">I</text>
+                            </svg>
+                            <span class="font-display font-bold text-xs sm:text-base text-cafe-ink block">Imbas Kembali</span>
+                        </button>
+                    </div>
+                    <div class="h-4 bg-cafe-woodLight border-3 border-cafe-ink rounded-full mt-4"></div>
+                </div>
+
+                <!-- Kotak Huraian Formula + Peraturan Mod Individu & Kumpulan -->
+                <div class="bg-cafe-cream border-4 border-cafe-ink rounded-3xl p-4 sm:p-6 space-y-4">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-cafe-woodMid block mb-1">
+                            Penerangan Formula & Contoh Skrip Lisan
+                        </span>
+                        <p id="formula-detail-desc" class="text-xs sm:text-sm text-cafe-ink leading-relaxed font-medium">
+                            <strong>[K - Kemukakan Pendapat]:</strong> Menyatakan pendirian awal secara jelas mengikut konteks isu. Contoh: <em>“Pada pendapat saya, amalan membaca sangat penting untuk dipupuk dalam kalangan murid sekolah menengah.”</em>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t-2 border-dashed border-cafe-woodLight text-xs">
+                        <div class="bg-cafe-pistachio/60 border-2 border-cafe-ink rounded-2xl p-3">
+                            <strong class="font-display text-cafe-pistachioDark block mb-0.5">Peraturan Mod Individu:</strong>
+                            <p>Murid melengkapkan keempat-empat langkah <strong>K → O → P → I</strong> secara kendiri, klik alat bancuhan di kaunter, dan merakam penyampaian lisan penuh.</p>
+                        </div>
+                        <div class="bg-cafe-strawberry/60 border-2 border-cafe-ink rounded-2xl p-3">
+                            <strong class="font-display text-cafe-strawberryDark block mb-0.5">Peraturan Mod Kumpulan:</strong>
+                            <p>Ahli kumpulan bergilir-gilir mengikut peranan (Ahli 1: <strong>K</strong>, Ahli 2: <strong>O</strong>, Ahli 3: <strong>P</strong>, Ahli 4: <strong>I</strong>) untuk membentuk satu forum lisan bersepadu.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                        <button onclick="playClick(); navigateTo(2)" class="kawaii-card w-full sm:w-auto px-6 py-2.5 rounded-full bg-cafe-creamWarm text-cafe-ink font-display font-bold text-sm cursor-pointer">
+                            ← Kembali
+                        </button>
+                        <button onclick="playCafeBell(); navigateTo(4)" class="wood-btn-pill w-full sm:w-auto px-8 py-3 rounded-full font-display font-bold text-base cursor-pointer">
+                            Terus ke Cabaran ▶
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 4: PILIH MOD PERMAINAN (INDIVIDU VS KUMPULAN)               -->
+            <!-- ================================================================= -->
+            <section id="screen-4" class="hidden screen-enter kawaii-frame rounded-3xl overflow-hidden bg-gradient-to-b from-[#FCE6C9] via-[#FFF8E7] to-[#DFB484] p-4 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn shrink-0" title="Kembali">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+
+                    <div class="bg-cafe-cream border-4 border-cafe-ink rounded-3xl px-6 py-2 text-center shadow">
+                        <span class="font-display font-bold text-2xl sm:text-3xl text-cafe-woodDark block leading-none">KOPI</span>
+                        <span class="inline-block mt-1 px-4 py-0.5 rounded-full bg-cafe-butter border-2 border-cafe-ink font-display font-bold text-xs sm:text-sm text-cafe-ink">
+                            Pilih Mod Permainan
+                        </span>
+                    </div>
+
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn shrink-0" title="Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-3 flex flex-col items-center">
+                        <svg class="w-36 sm:w-48 h-auto" viewBox="0 0 180 220" fill="none">
+                            <path d="M38 115C38 100 112 100 112 115L124 215H26L38 115Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M44 124H106L116 215H34L44 124Z" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M108 134C132 132 148 122 162 112" stroke="#FDE2CE" stroke-width="16" stroke-linecap="round"/>
+                            <path d="M108 134C132 132 148 122 162 112" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M22 68C22 24 128 24 128 68C128 105 114 128 75 128C36 128 22 105 22 68Z" fill="#C49A84" stroke="#3E2723" stroke-width="4"/>
+                            <circle cx="77" cy="72" r="34" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M20 45C18 18 66 2 106 10C128 15 134 32 122 42C96 34 48 36 20 45Z" fill="#5C3515" stroke="#3E2723" stroke-width="4"/>
+                            <g class="kawaii-eyes">
+                                <ellipse cx="64" cy="72" rx="5.5" ry="7" fill="#3E2723"/>
+                                <circle cx="62" cy="69" r="2" fill="#FFFFFF"/>
+                                <ellipse cx="92" cy="72" rx="5.5" ry="7" fill="#3E2723"/>
+                                <circle cx="90" cy="69" r="2" fill="#FFFFFF"/>
+                            </g>
+                            <path d="M70 86C74 93 84 93 88 86Z" fill="#F43F5E" stroke="#3E2723" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <button onclick="playClick(); selectGameMode('Individu')" class="kawaii-card bg-cafe-pistachio rounded-3xl p-5 text-center cursor-pointer group">
+                            <div class="bg-white border-3 border-cafe-ink rounded-2xl p-4 mb-3">
+                                <svg class="w-32 h-32 mx-auto group-hover:scale-105 transition-transform" viewBox="0 0 150 150" fill="none">
+                                    <path d="M40 92C40 80 110 80 110 92L118 145H32L40 92Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                                    <path d="M46 98H104L110 145H40L46 98Z" fill="#6E3E22" stroke="#3E2723" stroke-width="3"/>
+                                    <circle cx="75" cy="54" r="30" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                                    <path d="M43 50C43 24 107 24 107 50C95 38 55 38 43 50Z" fill="#3E2723"/>
+                                    <g class="kawaii-eyes">
+                                        <circle cx="64" cy="56" r="4.5" fill="#3E2723"/>
+                                        <circle cx="86" cy="56" r="4.5" fill="#3E2723"/>
+                                    </g>
+                                    <path d="M68 68C71 74 79 74 82 68Z" fill="#F43F5E" stroke="#3E2723" stroke-width="2"/>
+                                    <rect x="26" y="96" width="38" height="46" rx="5" fill="#A66538" stroke="#3E2723" stroke-width="3"/>
+                                    <rect x="36" y="91" width="18" height="8" rx="2" fill="#D1D5DB" stroke="#3E2723" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="bg-cafe-cream border-3 border-cafe-ink rounded-full py-2.5 px-6 shadow">
+                                <span class="font-display font-bold text-xl sm:text-2xl text-cafe-ink">INDIVIDU</span>
+                            </div>
+                        </button>
+
+                        <button onclick="playClick(); selectGameMode('Kumpulan')" class="kawaii-card bg-cafe-strawberry rounded-3xl p-5 text-center cursor-pointer group">
+                            <div class="bg-white border-3 border-cafe-ink rounded-2xl p-4 mb-3">
+                                <svg class="w-40 h-32 mx-auto group-hover:scale-105 transition-transform" viewBox="0 0 190 150" fill="none">
+                                    <path d="M16 66C16 40 66 40 66 66C66 86 58 98 41 98C24 98 16 86 16 66Z" fill="#C49A84" stroke="#3E2723" stroke-width="3"/>
+                                    <circle cx="41" cy="68" r="18" fill="#FDE2CE" stroke="#3E2723" stroke-width="2.5"/>
+                                    <rect x="22" y="96" width="38" height="48" rx="8" fill="#6E3E22" stroke="#3E2723" stroke-width="3"/>
+                                    <circle cx="149" cy="68" r="18" fill="#FDE2CE" stroke="#3E2723" stroke-width="2.5"/>
+                                    <path d="M131 64C131 44 167 44 167 64Z" fill="#4E342E"/>
+                                    <rect x="130" y="96" width="38" height="48" rx="8" fill="#6E3E22" stroke="#3E2723" stroke-width="3"/>
+                                    <circle cx="95" cy="54" r="22" fill="#FDE2CE" stroke="#3E2723" stroke-width="3"/>
+                                    <path d="M72 50C72 28 118 28 118 50Z" fill="#3E2723"/>
+                                    <rect x="72" y="84" width="46" height="60" rx="10" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+                                </svg>
+                            </div>
+                            <div class="bg-cafe-cream border-3 border-cafe-ink rounded-full py-2.5 px-6 shadow">
+                                <span class="font-display font-bold text-xl sm:text-2xl text-cafe-ink">KUMPULAN</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 5: PILIH TAHAP INDIVIDU (3 CAWAN KOPI PASTEL BERWAP)        -->
+            <!-- ================================================================= -->
+            <section id="screen-5" class="hidden screen-enter kawaii-frame rounded-3xl overflow-hidden bg-gradient-to-b from-[#FCE6C9] via-[#FFF8E7] to-[#B87238] p-4 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                    <button onclick="playClick(); navigateTo(4)" class="round-wood-btn shrink-0" title="Kembali ke Pilih Mod">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+
+                    <div class="text-center">
+                        <div class="inline-block bg-cafe-cream border-4 border-cafe-ink rounded-3xl px-6 py-1.5 shadow mb-1.5">
+                            <span class="font-display font-bold text-xl sm:text-2xl text-cafe-woodDark block leading-none">KOPI</span>
+                            <span class="text-[10px] font-bold text-cafe-ink">Secawan Idea, Sejuta Bicara</span>
+                        </div>
+                        <div class="bg-cafe-woodDark border-3 border-cafe-ink text-white px-6 py-1.5 rounded-2xl shadow">
+                            <span class="font-display font-bold text-base sm:text-xl tracking-wide">MOD INDIVIDU</span>
+                        </div>
+                    </div>
+
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn shrink-0" title="Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+                    <button onclick="playCafeBell(); startGame(1)" class="kawaii-card bg-cafe-cream rounded-3xl p-5 text-center cursor-pointer group">
+                        <svg class="w-36 h-32 mx-auto mb-2 group-hover:scale-105 transition-transform" viewBox="0 0 140 125" fill="none">
+                            <path class="steam-wisp" d="M60 22C60 12 69 9 69 1" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                            <path class="steam-wisp steam-wisp-2" d="M78 20C78 10 86 7 86 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                            <ellipse cx="70" cy="102" rx="50" ry="12" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M30 40H110V70C110 89 93 100 70 100C47 100 30 89 30 70V40Z" fill="#CBECC0" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M110 48H119C126 48 130 53 130 61C130 69 126 74 119 74H110" stroke="#3E2723" stroke-width="4"/>
+                            <ellipse cx="70" cy="40" rx="38" ry="10" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                            <text x="70" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">1: RENDAH</text>
+                        </svg>
+                        <span class="font-display font-bold text-sm text-cafe-pistachioDark block">Mudah • Susun Struktur</span>
+                        <p class="text-xs text-cafe-woodDark mt-1">Susun kad ayat K-O-P-I dengan panduan penuh (3 Pusingan).</p>
+                    </button>
+
+                    <button onclick="playCafeBell(); startGame(2)" class="kawaii-card bg-cafe-cream rounded-3xl p-5 text-center cursor-pointer group">
+                        <svg class="w-36 h-32 mx-auto mb-2 group-hover:scale-105 transition-transform" viewBox="0 0 140 125" fill="none">
+                            <path class="steam-wisp" d="M60 22C60 12 69 9 69 1" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                            <path class="steam-wisp steam-wisp-2" d="M78 20C78 10 86 7 86 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                            <ellipse cx="70" cy="102" rx="50" ry="12" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M30 40H110V70C110 89 93 100 70 100C47 100 30 89 30 70V40Z" fill="#FFE89E" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M110 48H119C126 48 130 53 130 61C130 69 126 74 119 74H110" stroke="#3E2723" stroke-width="4"/>
+                            <ellipse cx="70" cy="40" rx="38" ry="10" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                            <text x="70" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="15">2: SEDERHANA</text>
+                        </svg>
+                        <span class="font-display font-bold text-sm text-cafe-butterDark block">Sederhana • Lengkap Hujah</span>
+                        <p class="text-xs text-cafe-woodDark mt-1">Lengkapkan hujah lisan dengan kata kunci separa (3 Pusingan).</p>
+                    </button>
+
+                    <button onclick="playCafeBell(); startGame(3)" class="kawaii-card bg-cafe-cream rounded-3xl p-5 text-center cursor-pointer group">
+                        <svg class="w-36 h-32 mx-auto mb-2 group-hover:scale-105 transition-transform" viewBox="0 0 140 125" fill="none">
+                            <path class="steam-wisp" d="M60 22C60 12 69 9 69 1" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                            <path class="steam-wisp steam-wisp-2" d="M78 20C78 10 86 7 86 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                            <ellipse cx="70" cy="102" rx="50" ry="12" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                            <path d="M30 40H110V70C110 89 93 100 70 100C47 100 30 89 30 70V40Z" fill="#FBCAD3" stroke="#3E2723" stroke-width="4"/>
+                            <path d="M110 48H119C126 48 130 53 130 61C130 69 126 74 119 74H110" stroke="#3E2723" stroke-width="4"/>
+                            <ellipse cx="70" cy="40" rx="38" ry="10" fill="#C68B59" stroke="#3E2723" stroke-width="2.5"/>
+                            <text x="70" y="79" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">3: TINGGI</text>
+                        </svg>
+                        <span class="font-display font-bold text-sm text-cafe-strawberryDark block">Sukar • Cabaran Spontan</span>
+                        <p class="text-xs text-cafe-woodDark mt-1">Cabaran masa pantas tanpa bantuan kata kunci (3 Pusingan).</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 6: PILIH TAHAP KUMPULAN (3 KAD 1-2-3 + MURID DI MEJA KAFE)  -->
+            <!-- ================================================================= -->
+            <section id="screen-6" class="hidden screen-enter kawaii-frame rounded-3xl overflow-hidden bg-gradient-to-b from-[#FCE6C9] via-[#FFF8E7] to-[#C68B59] p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <button onclick="playClick(); navigateTo(4)" class="round-wood-btn shrink-0" title="Kembali ke Pilih Mod">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+
+                    <div class="bg-cafe-cream border-4 border-cafe-ink rounded-3xl px-6 py-1.5 text-center shadow">
+                        <span class="font-display font-bold text-xl sm:text-2xl text-cafe-woodDark block leading-none">KOPI • Mod Kumpulan</span>
+                        <span class="text-[11px] font-bold text-cafe-ink">Pilih Tahap 1, 2, atau 3 & Agihkan Giliran K-O-P-I</span>
+                    </div>
+
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn shrink-0" title="Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 3 Kad Tahap -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-3xl mx-auto mb-3">
+                    <button onclick="playClick(); selectGroupStage(1)" id="grp-stage-1" class="kawaii-card bg-cafe-pistachio rounded-3xl p-3 sm:p-4 text-center ring-4 ring-cafe-ink cursor-pointer">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-1 rounded-full bg-cafe-pistachioDark border-3 border-cafe-ink text-white font-display font-bold text-2xl sm:text-3xl flex items-center justify-center shadow">
+                            1
+                        </div>
+                        <span class="font-display font-bold text-xs sm:text-sm text-cafe-ink block">Tahap 1: Rendah</span>
+                        <span class="text-xs text-amber-700 font-bold">★☆☆</span>
+                    </button>
+
+                    <button onclick="playClick(); selectGroupStage(2)" id="grp-stage-2" class="kawaii-card bg-cafe-butter rounded-3xl p-3 sm:p-4 text-center cursor-pointer">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-1 rounded-full bg-cafe-butterDark border-3 border-cafe-ink text-white font-display font-bold text-2xl sm:text-3xl flex items-center justify-center shadow">
+                            2
+                        </div>
+                        <span class="font-display font-bold text-xs sm:text-sm text-cafe-ink block">Tahap 2: Sederhana</span>
+                        <span class="text-xs text-amber-700 font-bold">★★☆</span>
+                    </button>
+
+                    <button onclick="playClick(); selectGroupStage(3)" id="grp-stage-3" class="kawaii-card bg-cafe-strawberry rounded-3xl p-3 sm:p-4 text-center cursor-pointer">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-1 rounded-full bg-cafe-strawberryDark border-3 border-cafe-ink text-white font-display font-bold text-2xl sm:text-3xl flex items-center justify-center shadow">
+                            3
+                        </div>
+                        <span class="font-display font-bold text-xs sm:text-sm text-cafe-ink block">Tahap 3: Tinggi</span>
+                        <span class="text-xs text-amber-700 font-bold">★★★</span>
+                    </button>
+                </div>
+
+                <!-- Panduan Pembahagian Giliran Peranan K, O, P, I -->
+                <div class="max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-center text-[11px]">
+                    <div class="bg-cafe-butter border-2 border-cafe-ink rounded-xl p-2 font-bold">Ahli 1: [K] Pendapat</div>
+                    <div class="bg-cafe-pistachio border-2 border-cafe-ink rounded-xl p-2 font-bold">Ahli 2: [O] Alasan</div>
+                    <div class="bg-cafe-strawberry border-2 border-cafe-ink rounded-xl p-2 font-bold">Ahli 3: [P] Contoh</div>
+                    <div class="bg-cafe-milk border-2 border-cafe-ink rounded-xl p-2 font-bold">Ahli 4: [I] Imbas Kembali</div>
+                </div>
+
+                <!-- Ilustrasi Murid Berbincang di Meja Kafe -->
+                <div class="relative max-w-4xl mx-auto">
+                    <svg class="w-full h-auto max-h-48 mx-auto" viewBox="0 0 760 210" fill="none">
+                        <circle cx="110" cy="78" r="24" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                        <path d="M84 74C84 48 136 48 136 74Z" fill="#3E2723"/>
+                        <rect x="82" y="104" width="56" height="65" rx="12" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+
+                        <path d="M215 78C215 44 275 44 275 78C275 100 265 114 245 114C225 114 215 100 215 78Z" fill="#C49A84" stroke="#3E2723" stroke-width="3.5"/>
+                        <circle cx="245" cy="80" r="21" fill="#FDE2CE" stroke="#3E2723" stroke-width="3"/>
+                        <rect x="218" y="110" width="54" height="60" rx="12" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+
+                        <circle cx="380" cy="68" r="25" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                        <path d="M353 64C353 38 407 38 407 64Z" fill="#3E2723"/>
+                        <circle cx="371" cy="70" r="7" stroke="#3E2723" stroke-width="2.5"/>
+                        <circle cx="389" cy="70" r="7" stroke="#3E2723" stroke-width="2.5"/>
+                        <rect x="350" y="96" width="60" height="68" rx="12" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+
+                        <circle cx="515" cy="80" r="22" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                        <path d="M493 76C493 52 537 52 537 76Z" fill="#4E342E"/>
+                        <rect x="488" y="106" width="54" height="64" rx="12" fill="#6E3E22" stroke="#3E2723" stroke-width="3.5"/>
+
+                        <circle cx="650" cy="78" r="24" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                        <path d="M624 74C624 48 676 48 676 74Z" fill="#3E2723"/>
+                        <rect x="622" y="104" width="56" height="65" rx="12" fill="#2D6A32" stroke="#3E2723" stroke-width="3.5"/>
+
+                        <ellipse cx="380" cy="176" rx="340" ry="30" fill="#C68B59" stroke="#3E2723" stroke-width="4.5"/>
+                        <rect x="332" y="114" width="96" height="54" rx="8" fill="#9CA3AF" stroke="#3E2723" stroke-width="3.5"/>
+                        <circle cx="380" cy="141" r="11" fill="#FFF8E7" stroke="#3E2723" stroke-width="2"/>
+                    </svg>
+
+                    <div class="flex justify-center -mt-3 sm:-mt-6 relative z-10">
+                        <button onclick="playCafeBell(); startGame(appState.selectedGroupStage)" class="wood-btn-pill btn-pulse-live px-10 sm:px-12 py-3.5 rounded-full font-display font-bold text-lg sm:text-2xl tracking-wider cursor-pointer">
+                            ▶ MULA CABARAN KUMPULAN
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 7: STESEN BARISTA AKTIF (KAUNTER, ALAT BANCUHAN & MIKROFON) -->
+            <!-- ================================================================= -->
+            <section id="screen-7" class="hidden screen-enter kawaii-frame rounded-3xl overflow-hidden bg-cafe-cream">
+                <div class="bg-cafe-creamWarm border-b-4 border-cafe-ink px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+                    <button onclick="playClick(); navigateTo(appState.mode === 'Kumpulan' ? 6 : 5)" class="round-wood-btn shrink-0" title="Kembali ke Pilih Tahap">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+
+                    <div class="text-center">
+                        <span id="s7-header-badge" class="inline-block px-3 py-0.5 rounded-full bg-cafe-ink text-amber-300 font-display text-xs font-bold">
+                            Stesen Barista • Mod Individu • Tahap 1 • Pusingan 1/3
+                        </span>
+                        <h2 id="s7-topic-title" class="font-display text-sm sm:text-lg font-bold text-cafe-ink leading-tight mt-0.5">
+                            “Kepentingan Sarapan Pagi Sebelum ke Sekolah”
+                        </h2>
+                    </div>
+
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn shrink-0" title="Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- LAJUR KIRI (6/12): KAUNTER KAFE, PELANGGAN, CAWAN LATTE ART ANGSA, ALAT BANCUHAN & MIKROFON -->
+                    <div class="lg:col-span-6 bg-gradient-to-b from-[#FFF8E7] to-[#E8CAA4] border-b-4 lg:border-b-0 lg:border-r-4 border-cafe-ink flex flex-col justify-between">
+                        <div class="p-3 sm:p-4">
+                            <!-- Pemandangan Kaunter Kafe Interaktif -->
+                            <svg class="w-full h-auto max-h-[260px] mx-auto" viewBox="0 0 520 265" fill="none">
+                                <rect x="8" y="6" width="504" height="185" rx="14" fill="#FFFDF9" stroke="#3E2723" stroke-width="3.5"/>
+                                <rect x="24" y="20" width="115" height="110" rx="10" fill="#C9EBFF" stroke="#3E2723" stroke-width="3"/>
+                                <line x1="81" y1="20" x2="81" y2="130" stroke="#6E3E22" stroke-width="4"/>
+
+                                <!-- Mesin Espreso Kanan -->
+                                <rect x="365" y="64" width="125" height="122" rx="12" fill="#D1D5DB" stroke="#3E2723" stroke-width="3.5"/>
+                                <rect x="380" y="78" width="95" height="28" rx="6" fill="#3E2723"/>
+                                <circle cx="427" cy="92" r="9" fill="#FFE89E"/>
+
+                                <!-- Pelanggan dengan Gelembung Pesanan -->
+                                <g id="s7-customer-group">
+                                    <rect x="165" y="128" width="84" height="60" rx="16" fill="#F59E0B" stroke="#3E2723" stroke-width="3.5"/>
+                                    <circle cx="207" cy="88" r="35" fill="#FDE2CE" stroke="#3E2723" stroke-width="3.5"/>
+                                    <path d="M172 82C172 52 242 52 242 82C228 68 186 68 172 82Z" fill="#4E342E"/>
+                                    <g class="kawaii-eyes">
+                                        <circle cx="195" cy="90" r="4.5" fill="#3E2723"/>
+                                        <circle cx="219" cy="90" r="4.5" fill="#3E2723"/>
+                                    </g>
+                                    <path id="s7-customer-mouth" d="M199 106C203 110 211 110 215 106" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+
+                                    <!-- Gelembung Pesanan Pelanggan -->
+                                    <rect x="252" y="18" width="102" height="44" rx="12" fill="#FFE89E" stroke="#3E2723" stroke-width="2.5"/>
+                                    <text x="303" y="37" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">Pesanan K-O-P-I</text>
+                                    <text id="s7-bubble-round" x="303" y="52" text-anchor="middle" fill="#8D5524" font-family="Fredoka, sans-serif" font-weight="700" font-size="10">Pusingan 1 / 3</text>
+                                </g>
+
+                                <!-- Meja Kaunter Kayu -->
+                                <rect x="6" y="184" width="508" height="74" rx="12" fill="#C68B59" stroke="#3E2723" stroke-width="4"/>
+
+                                <!-- CAWAN BANCUHAN KOPI BERPERINGKAT (25% -> 50% -> 75% -> 100% LATTE ART ANGSA) -->
+                                <g transform="translate(195, 118)">
+                                    <g id="s7-cup-steam" class="opacity-0 transition-opacity duration-500">
+                                        <path class="steam-wisp" d="M46 28C46 16 55 12 55 2" stroke="#8D5524" stroke-width="4" stroke-linecap="round"/>
+                                        <path class="steam-wisp steam-wisp-2" d="M68 26C68 14 76 10 76 0" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+                                    </g>
+                                    <ellipse cx="60" cy="116" rx="54" ry="12" fill="#FFF8E7" stroke="#3E2723" stroke-width="3.5"/>
+                                    <path d="M20 48H100V80C100 100 83 112 60 112C37 112 20 100 20 80V48Z" fill="#FFF8E7" stroke="#3E2723" stroke-width="4"/>
+                                    <path d="M100 56H110C118 56 122 62 122 70C122 78 118 84 110 84H100" stroke="#3E2723" stroke-width="4"/>
+                                    <ellipse cx="60" cy="48" rx="38" ry="11" fill="#F5E4C8" stroke="#3E2723" stroke-width="3"/>
+
+                                    <!-- 25% [K]: Serbuk Biji Kopi -->
+                                    <ellipse id="s7-layer-K" cx="60" cy="48" rx="34" ry="9" fill="#3E2723" class="opacity-0 transition-opacity duration-500"/>
+                                    <!-- 50% [O]: Ekstrak Espreso -->
+                                    <ellipse id="s7-layer-O" cx="60" cy="48" rx="34" ry="9" fill="#6E3E22" class="opacity-0 transition-opacity duration-500"/>
+                                    <!-- 75% [P]: Susu Berkrim -->
+                                    <ellipse id="s7-layer-P" cx="60" cy="48" rx="34" ry="9" fill="#C68B59" class="opacity-0 transition-opacity duration-500"/>
+                                    <!-- 100% [I]: Corak Latte Art Angsa -->
+                                    <g id="s7-layer-I" class="opacity-0 transition-opacity duration-500">
+                                        <path d="M47 52C52 54 66 54 70 50C72 47 64 46 60 48C56 50 51 48 53 45C55 43 60 42 63 43" stroke="#FFF8E7" stroke-width="3" stroke-linecap="round"/>
+                                        <circle cx="64" cy="43" r="2" fill="#FFF8E7"/>
+                                    </g>
+                                </g>
+
+                                <!-- Status Kemajuan Bancuhan -->
+                                <rect x="24" y="206" width="145" height="36" rx="10" fill="#FFF8E7" stroke="#3E2723" stroke-width="2.5"/>
+                                <text id="s7-brew-status-svg" x="96" y="228" text-anchor="middle" fill="#3E2723" font-family="Fredoka, sans-serif" font-weight="700" font-size="13">Bancuhan: 0%</text>
+                            </svg>
+
+                            <!-- 4 ALAT BANCUHAN INTERAKTIF DI KAUNTER (BOLEH DIKLIK) -->
+                            <div class="grid grid-cols-4 gap-2 mt-2">
+                                <button onclick="clickBrewTool('K')" id="tool-btn-K" class="min-h-[48px] rounded-2xl bg-cafe-butter border-2 border-cafe-ink p-1.5 text-center cursor-pointer hover:scale-105 transition">
+                                    <span class="font-display font-bold text-xs text-cafe-ink block">[K] Pengisar</span>
+                                    <span class="text-[10px] text-cafe-woodDark block">Biji Kopi</span>
+                                </button>
+                                <button onclick="clickBrewTool('O')" id="tool-btn-O" class="min-h-[48px] rounded-2xl bg-cafe-pistachio border-2 border-cafe-ink p-1.5 text-center cursor-pointer hover:scale-105 transition">
+                                    <span class="font-display font-bold text-xs text-cafe-ink block">[O] Mesin</span>
+                                    <span class="text-[10px] text-cafe-woodDark block">Espreso</span>
+                                </button>
+                                <button onclick="clickBrewTool('P')" id="tool-btn-P" class="min-h-[48px] rounded-2xl bg-cafe-strawberry border-2 border-cafe-ink p-1.5 text-center cursor-pointer hover:scale-105 transition">
+                                    <span class="font-display font-bold text-xs text-cafe-ink block">[P] Jag Susu</span>
+                                    <span class="text-[10px] text-cafe-woodDark block">Tuang Susu</span>
+                                </button>
+                                <button onclick="clickBrewTool('I')" id="tool-btn-I" class="min-h-[48px] rounded-2xl bg-cafe-milk border-2 border-cafe-ink p-1.5 text-center cursor-pointer hover:scale-105 transition">
+                                    <span class="font-display font-bold text-xs text-cafe-ink block">[I] Koko</span>
+                                    <span class="text-[10px] text-cafe-woodDark block">Latte Art</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STUDIO PERAKAM SUARA LISAN (MENYOKONG SAFARI iOS & ANDROID CHROME) -->
+                        <div class="bg-cafe-ink text-cafe-cream p-3.5 sm:p-4 border-t-4 border-cafe-woodDark">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-xl bg-cafe-strawberry border-2 border-cafe-cream flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6 text-cafe-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-display font-bold text-xs sm:text-sm text-amber-300">Studio Rakaman Lisan</span>
+                                            <span id="rec-timer" class="font-mono text-xs font-bold text-rose-300">00:00</span>
+                                        </div>
+                                        <div id="rec-eq" class="flex items-center gap-1 h-4 mt-0.5">
+                                            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                                            <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <button id="btn-rec-start" onclick="startRecording()" class="min-h-[44px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                                        <span>Rakam Suara</span>
+                                    </button>
+                                    <button id="btn-rec-stop" onclick="stopRecording()" disabled class="min-h-[44px] px-3.5 py-2 rounded-xl bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs cursor-not-allowed">
+                                        Berhenti
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="rec-playback-row" class="hidden mt-2.5 pt-2.5 border-t border-cafe-woodDark flex flex-col sm:flex-row items-center justify-between gap-2">
+                                <span id="rec-playback-title" class="text-[11px] font-bold text-amber-200">Dengar Semula:</span>
+                                <audio id="rec-player" controls playsinline class="w-full sm:w-56 h-8"></audio>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LAJUR KANAN (6/12): BUKU TUGASAN K-O-P-I & BORANG SEMAKAN LISAN -->
+                    <div class="lg:col-span-6 bg-[#FFFDF9] p-4 sm:p-5 flex flex-col justify-between lg:max-h-[650px] lg:overflow-y-auto">
+                        <div>
+                            <div id="s7-task-area" class="space-y-3"></div>
+
+                            <!-- Borang Semakan & Maklum Balas Lisan -->
+                            <div id="s7-eval-panel" class="hidden mt-4 bg-cafe-cream border-3 border-cafe-ink rounded-2xl p-4 shadow">
+                                <div class="border-b-2 border-dashed border-cafe-woodMid pb-2 mb-2.5 flex items-center justify-between">
+                                    <strong class="font-display text-sm text-cafe-ink">Semakan & Maklum Balas Lisan</strong>
+                                    <button onclick="toggleSampleBox()" class="min-h-[36px] text-[11px] font-bold px-3 py-1 rounded-lg bg-cafe-butter border border-cafe-ink text-cafe-ink cursor-pointer">
+                                        Jawapan Contoh
+                                    </button>
+                                </div>
+
+                                <div class="space-y-2 text-xs text-cafe-ink mb-3">
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" class="eval-cb w-5 h-5 accent-cafe-ink" value="K">
+                                        <span><strong>[K]</strong> Pendapat awal jelas & menepati topik</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" class="eval-cb w-5 h-5 accent-cafe-ink" value="O">
+                                        <span><strong>[O]</strong> Alasan sokongan logik & relevan</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" class="eval-cb w-5 h-5 accent-cafe-ink" value="P">
+                                        <span><strong>[P]</strong> Contoh khusus / situasi harian dinyatakan</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" class="eval-cb w-5 h-5 accent-cafe-ink" value="I">
+                                        <span><strong>[I]</strong> Rumusan penutup mengimbas inti utama</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 cursor-pointer">
+                                        <input type="checkbox" class="eval-cb w-5 h-5 accent-cafe-ink" value="L">
+                                        <span><strong>[L]</strong> Penyampaian lisan lancar & berintonasi yakin</span>
+                                    </label>
+                                </div>
+
+                                <button onclick="confirmEvaluation()" class="min-h-[44px] px-4 py-2 rounded-xl bg-cafe-ink text-amber-300 font-display font-bold text-xs cursor-pointer">
+                                    Sahkan Semakan ✓
+                                </button>
+
+                                <div id="s7-sample-box" class="hidden mt-2.5 bg-white border border-cafe-woodLight rounded-xl p-2.5 text-[11px] text-cafe-ink leading-relaxed">
+                                    <p id="s7-sample-text"></p>
+                                </div>
+                                <div id="s7-eval-feedback" class="hidden mt-2 rounded-xl p-2.5 text-xs"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bar Kawalan Pusingan & Hidang Kopi -->
+                        <div class="pt-3 mt-4 border-t-2 border-cafe-creamWarm flex flex-wrap items-center justify-between gap-2">
+                            <button onclick="playClick(); document.getElementById('s7-eval-panel').classList.toggle('hidden')" class="min-h-[46px] px-4 py-2 rounded-xl bg-cafe-milk text-cafe-milkDark font-display font-bold text-xs border-2 border-cafe-ink cursor-pointer">
+                                Borang Semakan
+                            </button>
+                            <button onclick="serveCoffeeToCustomer()" class="wood-btn-pill flex-grow py-2.5 px-5 rounded-full font-display font-bold text-sm sm:text-base cursor-pointer">
+                                <span id="s7-serve-btn-txt">Hidangkan & Pusingan Seterusnya ▶</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- SKRIN 8: GANJARAN DAN PENUTUP (LENCANA BARISTA BIJAK BERTUTUR)    -->
+            <!-- ================================================================= -->
+            <section id="screen-8" class="hidden screen-enter kawaii-frame bg-gradient-to-b from-cafe-woodDark via-cafe-ink to-[#23120B] text-cafe-cream rounded-3xl p-5 sm:p-9 text-center relative overflow-hidden">
+                <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden">
+                    <span class="confetti-item absolute top-0 left-[15%] w-3 h-4 rounded-full bg-amber-400"></span>
+                    <span class="confetti-item absolute top-0 left-[34%] w-3 h-4 rounded-full bg-cafe-pistachio" style="animation-delay: 0.7s;"></span>
+                    <span class="confetti-item absolute top-0 left-[56%] w-3 h-4 rounded-full bg-cafe-strawberry" style="animation-delay: 1.3s;"></span>
+                    <span class="confetti-item absolute top-0 left-[78%] w-3 h-4 rounded-full bg-cafe-milk" style="animation-delay: 0.4s;"></span>
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between mb-3">
+                    <button onclick="playClick(); navigateTo(appState.mode === 'Kumpulan' ? 6 : 5)" class="round-wood-btn" title="Kembali">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+                    <span class="px-4 py-1 rounded-full bg-amber-400 text-cafe-ink font-display font-extrabold text-xs sm:text-sm border-2 border-cafe-ink">
+                        TAHNIAH • SYIF BARISTA SELESAI!
+                    </span>
+                    <button onclick="playClick(); navigateTo(2)" class="round-wood-btn" title="Menu Utama">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Lencana Barista Bijak Bertutur -->
+                <div class="relative z-10 w-36 h-36 mx-auto mb-3 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-4 border-dashed border-amber-300/75 spin-slow"></div>
+                    <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 p-1.5 border-3 border-cafe-ink shadow-xl">
+                        <div class="w-full h-full rounded-full bg-cafe-ink flex flex-col items-center justify-center">
+                            <svg class="w-12 h-12 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                            </svg>
+                            <span class="text-[10px] font-display font-bold text-amber-300 tracking-wider">BARISTA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="relative z-10 font-display text-3xl sm:text-4xl font-bold text-white mb-1">
+                    <span id="reward-title" class="text-amber-300">Barista Bijak Bertutur!</span>
+                </h2>
+                <p class="relative z-10 text-cafe-creamWarm text-xs sm:text-base mb-5">
+                    Ketiga-tiga pesanan pelanggan telah dihidangkan dengan formula K-O-P-I yang tersusun!
+                </p>
+
+                <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-5 text-left">
+                    <div class="bg-cafe-woodDark/85 border-2 border-cafe-woodLight rounded-2xl p-4">
+                        <span class="text-xs text-cafe-creamWarm block">Mod & Tahap</span>
+                        <strong id="reward-mod-lvl" class="font-display text-base sm:text-lg text-white">Individu • Tahap 1</strong>
+                    </div>
+                    <div class="bg-cafe-woodDark/85 border-2 border-amber-400 rounded-2xl p-4">
+                        <span class="text-xs text-cafe-creamWarm block">Jumlah Markah</span>
+                        <strong id="reward-marks" class="font-display text-xl sm:text-2xl text-amber-300">100 / 100</strong>
+                    </div>
+                    <div class="bg-cafe-woodDark/85 border-2 border-emerald-400 rounded-2xl p-4">
+                        <span class="text-xs text-cafe-creamWarm block">Penarafan Bintang</span>
+                        <strong id="reward-stars" class="font-display text-base sm:text-lg text-emerald-300">★★★ Cemerlang</strong>
+                    </div>
+                </div>
+
+                <div class="relative z-10 max-w-2xl mx-auto bg-cafe-woodDark/70 border-2 border-cafe-woodMid rounded-2xl p-4 mb-5 text-left text-xs sm:text-sm text-cafe-cream leading-relaxed">
+                    <strong class="text-amber-300 block mb-1">Rumusan Prestasi Kemahiran Lisan:</strong>
+                    <p>Syabas! Murid berjaya mengaplikasikan struktur <strong>K-O-P-I</strong> secara koheren—mengemukakan pendirian yang jelas, menyokong dengan alasan berasas, memperincikan contoh situasi harian, dan menutup bicara dengan kemas.</p>
+                </div>
+
+                <div id="reward-rec-box" class="hidden relative z-10 max-w-2xl mx-auto bg-black/40 border-2 border-amber-400/50 rounded-2xl p-4 mb-6 text-left">
+                    <strong class="text-xs sm:text-sm font-bold text-amber-300 block mb-2">Arkib Rakaman Suara Lisan Sesi Ini:</strong>
+                    <div id="reward-rec-list" class="space-y-2"></div>
+                </div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                    <button onclick="playClick(); navigateTo(appState.mode === 'Kumpulan' ? 6 : 5)" class="kawaii-card px-6 py-3 rounded-full bg-cafe-creamWarm text-cafe-ink font-display font-bold text-sm sm:text-base cursor-pointer">
+                        ← Kembali
+                    </button>
+                    <button onclick="playCafeBell(); startGame(appState.level)" class="wood-btn-pill px-8 py-3 rounded-full font-display font-bold text-sm sm:text-base cursor-pointer">
+                        MAIN SEMULA
+                    </button>
+                    <button onclick="playClick(); navigateTo(2)" class="kawaii-card px-8 py-3 rounded-full bg-cafe-butter text-cafe-ink font-display font-bold text-sm sm:text-base cursor-pointer">
+                        MENU UTAMA
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PENGENALAN & OBJEKTIF PEMBELAJARAN (DSKP TINGKATAN 1–5)         -->
+    <!-- ================================================================= -->
+    <div id="intro-modal" class="hidden fixed inset-0 z-50 bg-cafe-ink/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="screen-enter kawaii-frame bg-cafe-cream rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90dvh] overflow-y-auto text-left">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-cafe-woodLight">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-cafe-ink">Pengenalan & Objektif PdP (DSKP)</h3>
+                <button onclick="closeIntroModal()" class="w-11 h-11 rounded-full bg-cafe-woodLight text-white font-bold flex items-center justify-center cursor-pointer border-2 border-cafe-ink">✕</button>
+            </div>
+            <div class="space-y-4 text-xs sm:text-sm text-cafe-ink leading-relaxed">
+                <div class="bg-cafe-butter border-2 border-cafe-ink rounded-2xl p-4">
+                    <strong class="font-display text-base block mb-1">1. Pengenalan Produk Digital KOPI</strong>
+                    <p><strong>KOPI (“Secawan Idea, Sejuta Bicara”)</strong> ialah inovasi gamifikasi simulasi barista yang membimbing murid Tingkatan 1–5 menyusun hujah pertuturan Bahasa Melayu secara sistematik menggunakan formula <strong>K</strong>emukakan pendapat, <strong>O</strong>lah alasan, <strong>P</strong>erincikan contoh, dan <strong>I</strong>mbas kembali.</p>
+                </div>
+                <div class="bg-cafe-pistachio border-2 border-cafe-ink rounded-2xl p-4">
+                    <strong class="font-display text-base text-cafe-pistachioDark block mb-1">2. Objektif Pembelajaran (DSKP Bahasa Melayu)</strong>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Menyusun hujah lisan mengikut urutan formula <strong>K-O-P-I</strong> secara logik dan bertatasusila.</li>
+                        <li>Mengemukakan pendapat yang bernas berserta alasan munasabah dan contoh situasi harian.</li>
+                        <li>Melatih kelancaran sebutan dan intonasi melalui rakaman suara serta semakan kendiri.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="closeIntroModal()" class="kawaii-card px-5 py-2.5 rounded-full bg-cafe-creamWarm font-display font-bold text-sm cursor-pointer">Tutup</button>
+                <button onclick="closeIntroModal(); navigateTo(3);" class="wood-btn-pill px-6 py-2.5 rounded-full font-display font-bold text-sm cursor-pointer">Lihat Panduan →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-cafe-ink text-white border-3 border-amber-400 px-4 py-3 rounded-2xl shadow-2xl">
+        <p id="toast-msg" class="text-xs sm:text-sm font-semibold"></p>
+    </div>
+
+    <footer class="text-center py-2.5 px-4 text-xs text-cafe-ink font-bold">
+        Inovasi Digital Kemahiran Bertutur Bahasa Melayu • <strong>KOPI: Secawan Idea, Sejuta Bicara</strong>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIK INTERAKTIF, KESAN BUNYI WEB AUDIO API & PERAKAM SUARA LINTAS OS -->
+    <!-- ===================================================================== -->
+    <script>
+        const appState = {
+            currentScreen: 1,
+            mode: 'Individu',
+            selectedGroupStage: 1,
+            level: 1,
+            round: 0, // 0, 1, 2 (3 Pusingan setiap tahap)
+            score: 0,
+            soundOn: true,
+            brewedSteps: [],
+            timerInterval: null,
+            timeLeft: 90,
+            isTimerRunning: false,
+            t1Order: [],
+            t1Verified: false,
+            t3Checks: [false, false, false, false],
+            mediaRecorder: null,
+            audioChunks: [],
+            isRecording: false,
+            recInterval: null,
+            recSeconds: 0,
+            recordings: []
+        };
+
+        // Web Audio API Tulen (Loceng Pintu, Pengisar Biji Kopi, Espreso, Tuangan Susu, Tepukan)
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            appState.soundOn = !appState.soundOn;
+            document.getElementById('hud-sound-txt').textContent = appState.soundOn ? 'Bunyi' : 'Senyap';
+            if (appState.soundOn) playClick();
+        }
+
+        function playClick() {
+            if (!appState.soundOn) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(560, ctx.currentTime);
+            o.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.08);
+            g.gain.setValueAtTime(0.15, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + 0.08);
+        }
+
+        function playCafeBell() {
+            if (!appState.soundOn) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            [987.77, 1318.51].forEach((f, i) => {
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.08);
+                g.gain.setValueAtTime(0.16, ctx.currentTime + i * 0.08);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.4);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.4);
+            });
+        }
+
+        function playGrinderSound() {
+            if (!appState.soundOn) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(140, ctx.currentTime);
+            o.frequency.linearRampToValueAtTime(210, ctx.currentTime + 0.25);
+            g.gain.setValueAtTime(0.12, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + 0.26);
+        }
+
+        function playPourSound() {
+            if (!appState.soundOn) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(340, ctx.currentTime);
+            o.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 0.3);
+            g.gain.setValueAtTime(0.14, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + 0.32);
+        }
+
+        function playApplause() {
+            if (!appState.soundOn) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.1);
+                g.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.1);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.45);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(ctx.currentTime + i * 0.1); o.stop(ctx.currentTime + i * 0.1 + 0.45);
+            });
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        function openIntroModal() { document.getElementById('intro-modal').classList.remove('hidden'); }
+        function closeIntroModal() { document.getElementById('intro-modal').classList.add('hidden'); }
+
+        // Navigasi 8 Skrin
+        function navigateTo(num) {
+            stopTimer();
+            if (appState.isRecording) stopRecording();
+            appState.currentScreen = num;
+
+            for (let i = 1; i <= 8; i++) {
+                const el = document.getElementById(`screen-${i}`);
+                if (el) el.classList.add('hidden');
+            }
+
+            const target = document.getElementById(`screen-${num}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('screen-enter');
+                void target.offsetWidth;
+                target.classList.add('screen-enter');
+            }
+
+            const hudLabel = document.getElementById('hud-mode-label');
+            if (num >= 5 && num <= 7) {
+                hudLabel.textContent = num === 7 ? `${appState.mode} • Tahap ${appState.level}` : `Mod ${appState.mode}`;
+            } else {
+                hudLabel.textContent = 'Barista Utama';
+            }
+
+            if (num !== 7 || appState.level !== 3) {
+                document.getElementById('hud-timer').textContent = '08:00 PG';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Skrin 3: Pilih Cawan Formula KOPI
+        const formulaDetails = {
+            K: '<strong>[K - Kemukakan Pendapat]:</strong> Menyatakan pendirian awal secara jelas mengikut konteks isu. Contoh: <em>“Pada pendapat saya, amalan membaca sangat penting untuk dipupuk dalam kalangan murid sekolah menengah.”</em>',
+            O: '<strong>[O - Olah Alasan]:</strong> Mengembangkan pendapat dengan alasan yang munasabah dan berasas. Contoh: <em>“Hal ini demikian kerana membaca dapat meluaskan kosa kata dan mematangkan pemikiran kritis murid.”</em>',
+            P: '<strong>[P - Perincikan Contoh]:</strong> Menjelaskan idea melalui contoh khusus atau situasi harian. Contoh: <em>“Sebagai contoh, murid boleh membaca buku ilmiah selama 20 minit setiap hari di pusat sumber.”</em>',
+            I: '<strong>[I - Imbas Kembali]:</strong> Menyatakan semula inti utama perbualan secara ringkas sebagai penutup. Contoh: <em>“Tuntasnya, budaya membaca wajar dijadikan amalan harian demi melahirkan generasi berilmu.”</em>'
+        };
+
+        function selectFormulaCup(letter) {
+            ['K', 'O', 'P', 'I'].forEach(k => {
+                const c = document.getElementById(`cup-card-${k}`);
+                if (k === letter) c.classList.add('ring-4', 'ring-amber-400');
+                else c.classList.remove('ring-4', 'ring-amber-400');
+            });
+            document.getElementById('formula-detail-desc').innerHTML = formulaDetails[letter];
+        }
+
+        function selectGameMode(modeName) {
+            appState.mode = modeName;
+            navigateTo(modeName === 'Kumpulan' ? 6 : 5);
+        }
+
+        function selectGroupStage(stage) {
+            appState.selectedGroupStage = stage;
+            [1, 2, 3].forEach(n => {
+                const c = document.getElementById(`grp-stage-${n}`);
+                if (n === stage) c.classList.add('ring-4', 'ring-cafe-ink');
+                else c.classList.remove('ring-4', 'ring-cafe-ink');
+            });
+        }
+
+        // Klik Alat Bancuhan Interaktif di Kaunter (Pengisar, Mesin Espreso, Jag Susu, Koko)
+        function clickBrewTool(step) {
+            const order = ['K', 'O', 'P', 'I'];
+            const idx = order.indexOf(step);
+            if (idx > appState.brewedSteps.length) {
+                showToast(`Sila aktifkan alat mengikut turutan K → O → P → I!`);
+                return;
+            }
+            if (!appState.brewedSteps.includes(step)) {
+                appState.brewedSteps.push(step);
+            }
+            if (step === 'K') playGrinderSound();
+            else if (step === 'I') playCafeBell();
+            else playPourSound();
+
+            updateCupBrewProgress(appState.brewedSteps);
+            const msgs = {
+                K: 'Biji kopi dikisar halus (25%)!',
+                O: 'Ekstrak espreso dituang ke cawan (50%)!',
+                P: 'Susu berbuih berkrim dituang (75%)!',
+                I: 'Latte Art Angsa 100% siap dihidangkan!'
+            };
+            showToast(msgs[step]);
+        }
+
+        function updateCupBrewProgress(completedSteps) {
+            appState.brewedSteps = [...completedSteps];
+            const steps = ['K', 'O', 'P', 'I'];
+            const pct = completedSteps.length * 25;
+            document.getElementById('s7-brew-status-svg').textContent = `Bancuhan: ${pct}%`;
+
+            steps.forEach(k => {
+                const hudBadge = document.getElementById(`hud-step-${k}`);
+                const layer = document.getElementById(`s7-layer-${k}`);
+                const toolBtn = document.getElementById(`tool-btn-${k}`);
+                if (completedSteps.includes(k)) {
+                    if (hudBadge) hudBadge.className = 'w-6 h-6 rounded-lg bg-amber-400 text-cafe-ink font-display font-bold text-xs flex items-center justify-center border border-cafe-ink';
+                    if (layer) layer.classList.remove('opacity-0');
+                    if (toolBtn) toolBtn.classList.add('ring-3', 'ring-emerald-600');
+                } else {
+                    if (hudBadge) hudBadge.className = 'w-6 h-6 rounded-lg bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs flex items-center justify-center border border-cafe-woodMid';
+                    if (layer) layer.classList.add('opacity-0');
+                    if (toolBtn) toolBtn.classList.remove('ring-3', 'ring-emerald-600');
+                }
+            });
+
+            if (completedSteps.includes('O')) {
+                document.getElementById('s7-cup-steam').classList.remove('opacity-0');
+            } else {
+                document.getElementById('s7-cup-steam').classList.add('opacity-0');
+            }
+        }
+
+        function updateScore(val) {
+            appState.score = Math.min(100, Math.max(0, val));
+            document.getElementById('hud-score').textContent = appState.score;
+        }
+
+        // Bank Soalan 3 Pusingan Lengkap Bagi Setiap Mod & Tahap
+        const level1Bank = {
+            Individu: [
+                {
+                    topic: "Kepentingan Sarapan Pagi Sebelum ke Sekolah",
+                    pieces: [
+                        { id: 'K', text: "Pada pandangan saya, pengambilan sarapan pagi amat penting bagi setiap murid sebelum memulakan pembelajaran." },
+                        { id: 'O', text: "Hal ini dikatakan demikian kerana sarapan membekalkan tenaga dan glukosa yang diperlukan oleh otak untuk kekal fokus." },
+                        { id: 'P', text: "Sebagai contoh, murid yang mengambil sekeping roti mil penuh dan segelas susu akan lebih bertenaga di dalam kelas." },
+                        { id: 'I', text: "Kesimpulannya, amalan bersarapan wajib dijadikan kebiasaan harian demi kecemerlangan akademik dan kesihatan murid." }
+                    ]
+                },
+                {
+                    topic: "Kebaikan Menyertai Aktiviti Kokurikulum di Sekolah",
+                    pieces: [
+                        { id: 'K', text: "Saya berpendapat bahawa penyertaan aktif dalam aktiviti kokurikulum memberikan banyak manfaat kepada remaja." },
+                        { id: 'O', text: "Melalui aktiviti ini, murid dapat melatih kemahiran kepimpinan dan memupuk semangat kerja berpasukan." },
+                        { id: 'P', text: "Misalnya, semasa perkhemahan unit beruniform, murid belajar bekerjasama mendirikan khemah dan memasak." },
+                        { id: 'I', text: "Oleh itu, jelaslah bahawa kokurikulum merupakan wadah terbaik untuk melahirkan murid yang seimbang." }
+                    ]
+                },
+                {
+                    topic: "Amalan Menabung Sejak di Bangku Sekolah",
+                    pieces: [
+                        { id: 'K', text: "Pada pendapat saya, amalan menabung perlu dipupuk sejak di bangku sekolah lagi." },
+                        { id: 'O', text: "Hal ini demikian kerana tabungan dapat membantu murid membuat persediaan kewangan pada masa hadapan." },
+                        { id: 'P', text: "Sebagai tamsilan, murid boleh menyimpan baki wang saku harian ke dalam tabung atau akaun simpanan bank." },
+                        { id: 'I', text: "Tuntasnya, amalan menabung melatih murid berjimat cermat dan menjamin masa depan yang terancang." }
+                    ]
+                }
+            ],
+            Kumpulan: [
+                {
+                    topic: "Forum Kumpulan: Mengurangkan Penggunaan Plastik di Kantin Sekolah",
+                    pieces: [
+                        { id: 'K', text: "[Ahli 1] Kami sebulat suara bersetuju bahawa kempen bebas plastik sekali guna perlu diperkasakan di kantin sekolah." },
+                        { id: 'O', text: "[Ahli 2] Langkah ini wajar dilaksanakan kerana sisa plastik sukar terurai dan mencemarkan persekitaran sekolah." },
+                        { id: 'P', text: "[Ahli 3] Sebagai tamsilan, setiap murid digalakkan membawa bekas makanan dan botol air sendiri dari rumah." },
+                        { id: 'I', text: "[Ahli 4] Akhir kalam, kerjasama warga sekolah mengurangkan plastik akan menjadikan sekolah kita lebih lestari." }
+                    ]
+                },
+                {
+                    topic: "Forum Kumpulan: Kepentingan Menjaga Kebersihan Bilik Darjah",
+                    pieces: [
+                        { id: 'K', text: "[Ahli 1] Kumpulan kami berpandangan bahawa kebersihan bilik darjah memainkan peranan penting dalam keselesaan belajar." },
+                        { id: 'O', text: "[Ahli 2] Kelas yang bersih dan ceria dapat mengelakkan penularan penyakit serta meningkatkan tumpuan murid." },
+                        { id: 'P', text: "[Ahli 3] Contohnya, murid perlu mematuhi jadual bertugas harian seperti menyapu lantai dan menyusun meja." },
+                        { id: 'I', text: "[Ahli 4] Kesimpulannya, tanggungjawab menjaga kebersihan kelas terletak di bahu semua murid secara kolektif." }
+                    ]
+                },
+                {
+                    topic: "Forum Kumpulan: Budaya Membaca dalam Kalangan Remaja",
+                    pieces: [
+                        { id: 'K', text: "[Ahli 1] Pada pandangan kumpulan kami, budaya membaca wajib disemai agar remaja tidak leka dengan gajet." },
+                        { id: 'O', text: "[Ahli 2] Membaca bahan ilmiah mampu meluaskan pengetahuan am serta memperkaya kosa kata Bahasa Melayu." },
+                        { id: 'P', text: "[Ahli 3] Misalnya, kelab buku sekolah boleh menganjurkan ulasan buku mingguan pada waktu perhimpunan." },
+                        { id: 'I', text: "[Ahli 4] Tuntasnya, bangsa membaca merupakan bangsa yang berjaya dan berdaya saing." }
+                    ]
+                }
+            ]
+        };
+
+        const level2Bank = {
+            Individu: [
+                {
+                    topic: "Penggunaan Peranti Digital untuk Pembelajaran di Rumah",
+                    steps: [
+                        { k: 'K', label: 'Kemukakan Pendapat', starter: 'Pada pendapat saya, penggunaan peranti digital seperti komputer riba...', keywords: ['sangat membantu pembelajaran', 'memudahkan akses nota'], sample: 'Pada pendapat saya, penggunaan peranti digital amat membantu murid mengulang kaji pelajaran dengan lebih berkesan.' },
+                        { k: 'O', label: 'Olah Alasan', starter: 'Hal ini demikian kerana peranti digital membolehkan murid...', keywords: ['mencari maklumat tambahan', 'belajar secara interaktif'], sample: 'Hal ini demikian kerana peranti digital membolehkan murid mengakses bahan pembelajaran interaktif pada bila-bila masa.' },
+                        { k: 'P', label: 'Perincikan Contoh', starter: 'Sebagai contoh, murid boleh menggunakan aplikasi...', keywords: ['menonton video pendidikan', 'menjawab kuiz dalam talian'], sample: 'Sebagai contoh, murid boleh menonton video penerangan topik sukar dan menjawab kuiz interaktif bersama rakan.' },
+                        { k: 'I', label: 'Imbas Kembali', starter: 'Kesimpulannya, teknologi digital perlulah...', keywords: ['dimanfaatkan secara bijak', 'meningkatkan prestasi akademik'], sample: 'Kesimpulannya, teknologi digital perlulah dimanfaatkan secara bijak demi meningkatkan kecemerlangan akademik.' }
+                    ]
+                },
+                {
+                    topic: "Memupuk Semangat Patriotik dalam Kalangan Pelajar",
+                    steps: [
+                        { k: 'K', label: 'Kemukakan Pendapat', starter: 'Saya berpendapat bahawa semangat cinta akan negara...', keywords: ['perlu disemai sejak kecil', 'asas perpaduan rakyat'], sample: 'Saya berpendapat bahawa semangat cinta akan negara perlu disemai dalam jiwa pelajar sejak bangku sekolah.' },
+                        { k: 'O', label: 'Olah Alasan', starter: 'Semangat ini penting supaya generasi muda...', keywords: ['menghargai pengorbanan pejuang', 'menjaga kedaulatan negara'], sample: 'Semangat ini penting supaya generasi muda menghargai pengorbanan pejuang terdahulu dan mempertahankan kedaulatan negara.' },
+                        { k: 'P', label: 'Perincikan Contoh', starter: 'Sebagai contoh, pihak sekolah boleh mengadakan...', keywords: ['sambutan Bulan Kebangsaan', 'pertandingan lagu patriotik'], sample: 'Sebagai contoh, pihak sekolah boleh mengadakan sambutan Bulan Kebangsaan serta pertandingan mendeklamasikan sajak merdeka.' },
+                        { k: 'I', label: 'Imbas Kembali', starter: 'Tuntasnya, semua pihak hendaklah...', keywords: ['berganding bahu', 'melahirkan warganegara berjati diri'], sample: 'Tuntasnya, semua pihak hendaklah berganding bahu melahirkan warganegara yang berjati diri tinggi.' }
+                    ]
+                },
+                {
+                    topic: "Kepentingan Pengurusan Masa yang Bijak bagi Murid",
+                    steps: [
+                        { k: 'K', label: 'Kemukakan Pendapat', starter: 'Pada pandangan saya, kemahiran mengurus masa...', keywords: ['kunci kejayaan murid', 'mengelakkan sikap bertangguh'], sample: 'Pada pandangan saya, kemahiran mengurus masa merupakan kunci utama kejayaan seseorang murid.' },
+                        { k: 'O', label: 'Olah Alasan', starter: 'Hal ini demikian kerana jadual yang terancang membolehkan murid...', keywords: ['membahagikan masa belajar dan rehat', 'mengurangkan tekanan'], sample: 'Hal ini demikian kerana jadual yang terancang membolehkan murid menyeimbangkan waktu belajar, kokurikulum, dan rehat.' },
+                        { k: 'P', label: 'Perincikan Contoh', starter: 'Misalnya, murid boleh menyediakan...', keywords: ['jadual waktu harian di rumah', 'senarai semak tugasan'], sample: 'Misalnya, murid boleh menyediakan jadual waktu belajar harian di rumah dan mematuhinya secara berdisiplin.' },
+                        { k: 'I', label: 'Imbas Kembali', starter: 'Kesimpulannya, masa itu emas dan wajar...', keywords: ['dihargai sebaik-baiknya', 'demi masa depan cemerlang'], sample: 'Kesimpulannya, masa itu emas dan wajar dihargai sebaik-baiknya demi masa depan yang cemerlang.' }
+                    ]
+                }
+            ],
+            Kumpulan: [
+                {
+                    topic: "Perbincangan Kumpulan: Memupuk Semangat Kejiranan dalam Kalangan Remaja",
+                    steps: [
+                        { k: 'K', label: 'Ahli 1 • Kemukakan Pendapat', starter: 'Salam sejahtera. Kumpulan kami berpandangan bahawa semangat kejiranan...', keywords: ['perlu dipupuk sejak remaja', 'asas keharmonian komuniti'], sample: 'Salam sejahtera. Kumpulan kami berpandangan bahawa semangat kejiranan amat penting dipupuk dalam kalangan remaja.' },
+                        { k: 'O', label: 'Ahli 2 • Olah Alasan', starter: 'Saya menyokong pandangan tersebut kerana hubungan akrab sesama jiran dapat...', keywords: ['melahirkan rasa hormat', 'membantu ketika kecemasan'], sample: 'Saya menyokong pandangan tersebut kerana hubungan akrab sesama jiran dapat melahirkan rasa saling menghormati.' },
+                        { k: 'P', label: 'Ahli 3 • Perincikan Contoh', starter: 'Sebagai contoh nyata di kawasan perumahan, golongan remaja boleh...', keywords: ['menyertai gotong-royong', 'menyapa jiran dengan mesra'], sample: 'Sebagai contoh nyata di kawasan perumahan, remaja boleh menyertai program gotong-royong membersihkan surau.' },
+                        { k: 'I', label: 'Ahli 4 • Imbas Kembali', starter: 'Sebagai penggulungan bicara kumpulan kami, jelaslah bahawa...', keywords: ['remaja nadi perpaduan', 'amalan kejiranan wajar dikekalkan'], sample: 'Sebagai penggulungan bicara kumpulan kami, jelaslah bahawa semangat kejiranan wajar dikekalkan agar masyarakat sejahtera.' }
+                    ]
+                },
+                {
+                    topic: "Perbincangan Kumpulan: Usaha Menggalakkan Pelancongan Domestik",
+                    steps: [
+                        { k: 'K', label: 'Ahli 1 • Kemukakan Pendapat', starter: 'Kami bersetuju bahawa sektor pelancongan domestik...', keywords: ['wajar disokong oleh rakyat', 'merancakkan ekonomi negara'], sample: 'Kami bersetuju bahawa sektor pelancongan domestik wajar disokong oleh seluruh rakyat Malaysia.' },
+                        { k: 'O', label: 'Ahli 2 • Olah Alasan', starter: 'Hal ini dikatakan demikian kerana melancong dalam negara dapat...', keywords: ['menjimatkan kos perbelanjaan', 'mengenali keunikan budaya tempatan'], sample: 'Hal ini dikatakan demikian kerana melancong dalam negara dapat menjimatkan kos serta memperkenalkan keunikan budaya tempatan.' },
+                        { k: 'P', label: 'Ahli 3 • Perincikan Contoh', starter: 'Sebagai contoh, keluarga boleh melawat...', keywords: ['destinasi bersejarah di Melaka', 'pulau peranginan di Sabah'], sample: 'Sebagai contoh, keluarga boleh melawat bandar bersejarah di Melaka atau keindahan pulau di Sabah dan Terengganu.' },
+                        { k: 'I', label: 'Ahli 4 • Imbas Kembali', starter: 'Kesimpulannya, cintailah destinasi tempatan...', keywords: ['demi kemajuan industri pelancongan', 'kebanggaan negara'], sample: 'Kesimpulannya, cintailah destinasi tempatan demi kemajuan industri pelancongan negara kita.' }
+                    ]
+                },
+                {
+                    topic: "Perbincangan Kumpulan: Kepentingan Amalan Kitar Semula di Sekolah",
+                    steps: [
+                        { k: 'K', label: 'Ahli 1 • Kemukakan Pendapat', starter: 'Kumpulan kami berpendapat bahawa program kitar semula...', keywords: ['sangat relevan dilaksanakan', 'memelihara alam sekitar'], sample: 'Kumpulan kami berpendapat bahawa program kitar semula sangat relevan dilaksanakan di setiap sekolah.' },
+                        { k: 'O', label: 'Ahli 2 • Olah Alasan', starter: 'Amalan ini penting kerana pengasingan sisa pepejal mampu...', keywords: ['mengurangkan pencemaran', 'menjimatkan sumber semula jadi'], sample: 'Amalan ini penting kerana pengasingan sisa pepejal mampu mengurangkan jumlah sampah di tapak pelupusan.' },
+                        { k: 'P', label: 'Ahli 3 • Perincikan Contoh', starter: 'Misalnya, murid boleh mengasingkan...', keywords: ['kertas, botol plastik dan tin aluminium', 'ke dalam tong tiga warna'], sample: 'Misalnya, murid boleh mengasingkan kertas terpakai, botol plastik, dan tin aluminium ke dalam tong kitar semula.' },
+                        { k: 'I', label: 'Ahli 4 • Imbas Kembali', starter: 'Akhir kata, amalan kitar semula...', keywords: ['tanggungjawab bersama', 'menjamin bumi hijau'], sample: 'Akhir kata, amalan kitar semula merupakan tanggungjawab bersama demi menjamin kelestarian bumi hijau.' }
+                    ]
+                }
+            ]
+        };
+
+        const level3Bank = {
+            Individu: [
+                {
+                    title: "Keselamatan Siber dan Etika Bermedia Sosial dalam Kalangan Remaja",
+                    duration: 90,
+                    sample: "Pada pendapat saya, remaja perlu mengamalkan etika bermedia sosial dan menjaga keselamatan siber dengan serius (K). Hal ini penting kerana kecuaian berkongsi maklumat peribadi boleh mengundang risiko penipuan dan buli siber (O). Sebagai contoh, murid hendaklah menetapkan tetapan privasi akaun dan tidak menyebarkan berita palsu (P). Tuntasnya, penggunaan media sosial secara berhemah menjamin keselamatan diri (I)."
+                },
+                {
+                    title: "Gaya Hidup Sihat: Menangani Masalah Kurang Bersenam dalam Kalangan Pelajar",
+                    duration: 90,
+                    sample: "Saya berpendapat bahawa amalan bersenam secara berkala amat penting untuk membendung masalah kesihatan pelajar (K). Aktiviti fizikal mampu melancarkan peredaran darah dan mengurangkan tekanan belajar (O). Misalnya, murid boleh berjoging atau bermain badminton selama 30 minit pada waktu petang (P). Kesimpulannya, gaya hidup aktif perlu dibudayakan agar pelajar kekal cergas (I)."
+                },
+                {
+                    title: "Peranan Bahasa Melayu sebagai Bahasa Ilmu dan Perpaduan Negara",
+                    duration: 90,
+                    sample: "Pada pandangan saya, Bahasa Melayu merupakan teras utama perpaduan dan bahasa ilmu yang unggul di negara kita (K). Penggunaan satu bahasa kebangsaan memudahkan komunikasi dan memupuk persefahaman antara kaum (O). Sebagai contoh, pelajar daripada pelbagai latar belakang bertutur dalam Bahasa Melayu yang gramatis semasa perbahasan dan aktiviti sekolah (P). Tuntasnya, kita wajib memartabatkan Bahasa Melayu sebagai lambang jati diri bangsa (I)."
+                }
+            ],
+            Kumpulan: [
+                {
+                    title: "Forum: Adakah Kerja Sambilan Semasa Cuti Sekolah Memberi Manfaat kepada Murid?",
+                    duration: 120,
+                    sample: "Ahli 1 (K): Kumpulan kami bersetuju bahawa bekerja sambilan semasa cuti sekolah memberi pengalaman berharga kepada murid. Ahli 2 (O): Hal ini demikian kerana murid dapat belajar mengurus kewangan sendiri serta melatih disiplin diri. Ahli 3 (P): Sebagai contoh, murid boleh bekerja sebagai pembantu kedai buku semasa cuti akhir tahun. Ahli 4 (I): Kesimpulannya, kerja sambilan yang terancang mampu mematangkan remaja."
+                },
+                {
+                    title: "Forum: Langkah-Langkah Membendung Gejala Buli di Sekolah",
+                    duration: 120,
+                    sample: "Ahli 1 (K): Kumpulan kami menegaskan bahawa gejala buli di sekolah mesti dibanteras hingga ke akar umbi. Ahli 2 (O): Perbuatan buli menjejaskan kesihatan mental mangsa dan merosakkan iklim sekolah yang selamat. Ahli 3 (P): Contohnya, sekolah perlu memperkasakan saluran aduan rahsia dan sesi kaunseling berkala. Ahli 4 (I): Tuntasnya, kerjasama guru, ibu bapa, dan murid amat penting untuk mewujudkan sekolah bebas buli."
+                },
+                {
+                    title: "Forum: Kesan Penggunaan Kecerdasan Buatan (AI) dalam Pendidikan Sekolah Menengah",
+                    duration: 120,
+                    sample: "Ahli 1 (K): Kami berpandangan bahawa kecerdasan buatan (AI) membawa manfaat besar jika digunakan secara beretika dalam pendidikan. Ahli 2 (O): AI membantu murid memahami konsep sukar dengan pantas serta menjana idea kreatif. Ahli 3 (P): Misalnya, murid boleh menggunakan AI untuk menyemak struktur karangan tetapi tetap menulis hasil kerja sendiri. Ahli 4 (I): Kesimpulannya, AI ialah alat pemudah cara yang memerlukan kebijaksanaan pengguna."
+                }
+            ]
+        };
+
+        // Mula Permainan di Skrin 7 (Pusingan 1/3)
+        function startGame(lvl) {
+            appState.level = lvl;
+            appState.round = 0;
+            appState.score = 0;
+            updateScore(0);
+            loadCurrentRound();
+            navigateTo(7);
+        }
+
+        function loadCurrentRound() {
+            appState.brewedSteps = [];
+            appState.t1Order = [];
+            appState.t1Verified = false;
+            appState.t3Checks = [false, false, false, false];
+
+            updateCupBrewProgress([]);
+            resetRecorderUI();
+            resetEvalPanel();
+
+            document.getElementById('s7-customer-mouth').setAttribute('d', 'M199 106C203 110 211 110 215 106');
+            const lvlLabels = { 1: 'Tahap 1: Rendah', 2: 'Tahap 2: Sederhana', 3: 'Tahap 3: Tinggi' };
+            document.getElementById('s7-header-badge').textContent = `Stesen Barista • Mod ${appState.mode} • ${lvlLabels[appState.level]} • Pusingan ${appState.round + 1}/3`;
+            document.getElementById('s7-bubble-round').textContent = `Pusingan ${appState.round + 1} / 3`;
+
+            const serveBtnTxt = document.getElementById('s7-serve-btn-txt');
+            serveBtnTxt.textContent = appState.round < 2 ? 'Hidangkan & Pusingan Seterusnya ▶' : 'Hidangkan Kopi & Tamat Syif ▶';
+
+            if (appState.level === 1) renderLevel1();
+            else if (appState.level === 2) renderLevel2();
+            else renderLevel3();
+        }
+
+        // Tahap 1: Susun Kad Struktur K-O-P-I
+        function renderLevel1() {
+            const area = document.getElementById('s7-task-area');
+            const list = level1Bank[appState.mode];
+            const q = list[appState.round % list.length];
+
+            document.getElementById('s7-topic-title').textContent = `“${q.topic}”`;
+            document.getElementById('s7-sample-text').textContent = q.pieces.map(p => `[${p.id}] ${p.text}`).join(' ');
+
+            const shuffled = [...q.pieces].sort(() => Math.random() - 0.5);
+            window.s7Shuffled = shuffled;
+            appState.t1Order = [];
+            appState.t1Verified = false;
+            updateCupBrewProgress([]);
+
+            const slots = [
+                { k: 'K', title: 'Kemukakan Pendapat', bg: 'bg-cafe-butter/70' },
+                { k: 'O', title: 'Olah Alasan', bg: 'bg-cafe-pistachio/70' },
+                { k: 'P', title: 'Perincikan Contoh', bg: 'bg-cafe-strawberry/70' },
+                { k: 'I', title: 'Imbas Kembali', bg: 'bg-cafe-milk/70' }
+            ];
+
+            area.innerHTML = `
+                <p class="text-xs font-bold text-cafe-woodDark">Klik keratan ayat di bawah mengikut urutan K → O → P → I untuk membancuh kopi:</p>
+                <div class="space-y-2">
+                    ${slots.map((s, idx) => `
+                        <div onclick="removeSlot(${idx})" id="s7-slot-${idx}" class="p-2.5 rounded-xl border-2 border-dashed border-cafe-ink/50 ${s.bg} cursor-pointer">
+                            <span class="font-display font-bold text-xs text-cafe-ink block">[${s.k}] ${s.title}</span>
+                            <p id="s7-slot-txt-${idx}" class="text-[11px] text-cafe-woodDark italic">Pilih ayat di bawah...</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="space-y-1.5 pt-1">
+                    ${shuffled.map((p, idx) => `
+                        <button onclick="pickPiece(${idx})" id="s7-piece-${idx}" class="min-h-[44px] w-full text-left p-2.5 rounded-xl bg-white hover:bg-cafe-cream border-2 border-cafe-ink/25 text-xs text-cafe-ink font-medium cursor-pointer transition">
+                            <strong>${idx + 1}.</strong> ${p.text}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="s7-t1-fb" class="hidden rounded-xl p-2.5 text-xs"></div>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button onclick="checkLevel1()" class="min-h-[44px] px-4 py-2 rounded-xl bg-cafe-ink text-amber-300 font-display font-bold text-xs cursor-pointer">
+                        Bancuh & Semak ✓
+                    </button>
+                    <button onclick="playClick(); renderLevel1()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-cafe-creamWarm border border-cafe-ink/30 text-cafe-ink font-bold text-xs cursor-pointer">
+                        Susun Semula
+                    </button>
+                </div>
+            `;
+        }
+
+        function pickPiece(idx) {
+            if (appState.t1Verified || appState.t1Order.includes(idx) || appState.t1Order.length >= 4) return;
+            playPourSound();
+            appState.t1Order.push(idx);
+            document.getElementById(`s7-piece-${idx}`).classList.add('opacity-40', 'pointer-events-none');
+            refreshSlots();
+            updateCupBrewProgress(['K', 'O', 'P', 'I'].slice(0, appState.t1Order.length));
+        }
+
+        function removeSlot(slotIdx) {
+            if (appState.t1Verified || slotIdx >= appState.t1Order.length) return;
+            playClick();
+            const removed = appState.t1Order[slotIdx];
+            appState.t1Order.splice(slotIdx, 1);
+            document.getElementById(`s7-piece-${removed}`).classList.remove('opacity-40', 'pointer-events-none');
+            refreshSlots();
+            updateCupBrewProgress(['K', 'O', 'P', 'I'].slice(0, appState.t1Order.length));
+        }
+
+        function refreshSlots() {
+            for (let i = 0; i < 4; i++) {
+                const txt = document.getElementById(`s7-slot-txt-${i}`);
+                const box = document.getElementById(`s7-slot-${i}`);
+                if (i < appState.t1Order.length) {
+                    txt.textContent = window.s7Shuffled[appState.t1Order[i]].text;
+                    txt.classList.remove('italic', 'text-cafe-woodDark');
+                    txt.classList.add('text-cafe-ink', 'font-semibold');
+                    box.classList.remove('border-dashed');
+                } else {
+                    txt.textContent = 'Pilih ayat di bawah...';
+                    txt.classList.add('italic', 'text-cafe-woodDark');
+                    txt.classList.remove('text-cafe-ink', 'font-semibold');
+                    box.classList.add('border-dashed');
+                }
+            }
+        }
+
+        function checkLevel1() {
+            if (appState.t1Order.length < 4) {
+                showToast('Sila isi keempat-empat langkah K, O, P, dan I dahulu!');
+                return;
+            }
+            const exp = ['K', 'O', 'P', 'I'];
+            let ok = 0;
+            appState.t1Order.forEach((pIdx, sIdx) => { if (window.s7Shuffled[pIdx].id === exp[sIdx]) ok++; });
+
+            const fb = document.getElementById('s7-t1-fb');
+            fb.classList.remove('hidden');
+            if (ok === 4) {
+                playCafeBell();
+                fb.className = 'rounded-xl p-2.5 bg-emerald-100 border-2 border-emerald-600 text-emerald-950 text-xs font-semibold';
+                fb.textContent = 'Syabas! Latte Art Angsa 100% siap! Sekarang rakam suara anda membaca skrip ini di Studio Rakaman.';
+                appState.t1Verified = true;
+                updateScore(appState.score + 25);
+                document.getElementById('s7-eval-panel').classList.remove('hidden');
+            } else {
+                playClick();
+                fb.className = 'rounded-xl p-2.5 bg-amber-100 border-2 border-amber-600 text-amber-950 text-xs font-semibold';
+                fb.textContent = `${ok}/4 tepat. Klik kotak slot untuk menyusun semula urutan K → O → P → I.`;
+            }
+        }
+
+        // Tahap 2: Lengkapkan Hujah
+        function renderLevel2() {
+            const area = document.getElementById('s7-task-area');
+            const list = level2Bank[appState.mode];
+            const data = list[appState.round % list.length];
+
+            document.getElementById('s7-topic-title').textContent = `“${data.topic}”`;
+            document.getElementById('s7-sample-text').textContent = data.steps.map(s => `[${s.k}] ${s.sample}`).join(' ');
+
+            area.innerHTML = `
+                <p class="text-xs font-bold text-cafe-woodDark">Lengkapkan setiap bahagian di bawah menggunakan kata kunci bantuan:</p>
+                <div class="space-y-2.5">
+                    ${data.steps.map((s, idx) => `
+                        <div class="bg-white rounded-xl p-2.5 border-2 border-cafe-ink/25">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-display font-bold text-xs text-cafe-ink">[${s.k}] ${s.label}</span>
+                                <button type="button" onclick="fillSample(${idx})" class="min-h-[32px] text-[10px] font-bold px-2.5 py-0.5 rounded bg-cafe-butter border border-cafe-ink/30 cursor-pointer">
+                                    Isi Contoh
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mb-1.5">
+                                ${s.keywords.map(kw => `
+                                    <button type="button" onclick="addKw(${idx}, '${kw}')" class="min-h-[32px] text-[10px] px-2.5 py-1 rounded-full bg-cafe-creamWarm hover:bg-cafe-butter text-cafe-ink cursor-pointer">
+                                        + ${kw}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <textarea id="s7-t2-${idx}" oninput="syncLevel2Brew()" rows="2" class="w-full rounded-lg border border-cafe-woodLight p-2 text-xs text-cafe-ink bg-cafe-cream/40">${s.starter} </textarea>
+                        </div>
+                    `).join('')}
+                </div>
+                <button onclick="verifyLevel2()" class="min-h-[44px] w-full py-2.5 rounded-xl bg-cafe-ink text-amber-300 font-display font-bold text-xs cursor-pointer">
+                    Sahkan Skrip & Siapkan Latte Art ✓
+                </button>
+            `;
+        }
+
+        function syncLevel2Brew() {
+            const done = [];
+            ['K', 'O', 'P', 'I'].forEach((k, i) => {
+                const el = document.getElementById(`s7-t2-${i}`);
+                if (el && el.value.trim().length >= 34) done.push(k);
+            });
+            updateCupBrewProgress(done);
+        }
+
+        function addKw(idx, kw) {
+            playClick();
+            const ta = document.getElementById(`s7-t2-${idx}`);
+            ta.value = `${ta.value.trim()} ${kw}`;
+            syncLevel2Brew();
+        }
+
+        function fillSample(idx) {
+            playPourSound();
+            const list = level2Bank[appState.mode];
+            const data = list[appState.round % list.length];
+            document.getElementById(`s7-t2-${idx}`).value = data.steps[idx].sample;
+            syncLevel2Brew();
+        }
+
+        function verifyLevel2() {
+            for (let i = 0; i < 4; i++) {
+                if (document.getElementById(`s7-t2-${i}`).value.trim().length < 22) {
+                    showToast(`Sila lengkapkan ayat pada langkah [${['K','O','P','I'][i]}] dahulu.`);
+                    return;
+                }
+            }
+            playCafeBell();
+            updateCupBrewProgress(['K', 'O', 'P', 'I']);
+            updateScore(appState.score + 25);
+            document.getElementById('s7-eval-panel').classList.remove('hidden');
+            showToast('Skrip lengkap & kopi siap! Rakam suara penyampaian anda.');
+        }
+
+        // Tahap 3: Cabaran Spontan & Pemasa
+        function renderLevel3() {
+            stopTimer();
+            const area = document.getElementById('s7-task-area');
+            const list = level3Bank[appState.mode];
+            const topic = list[appState.round % list.length];
+            appState.timeLeft = topic.duration;
+            appState.t3Checks = [false, false, false, false];
+
+            document.getElementById('s7-topic-title').textContent = `“${topic.title}”`;
+            document.getElementById('s7-sample-text').textContent = topic.sample;
+            document.getElementById('hud-timer').textContent = fmtTime(appState.timeLeft);
+
+            const steps = [
+                { k: 'K', name: 'Kemukakan Pendapat', sub: appState.mode === 'Kumpulan' ? 'Giliran Ahli 1' : 'Pendirian awal tegas' },
+                { k: 'O', name: 'Olah Alasan', sub: appState.mode === 'Kumpulan' ? 'Giliran Ahli 2' : 'Hujah logik berasas' },
+                { k: 'P', name: 'Perincikan Contoh', sub: appState.mode === 'Kumpulan' ? 'Giliran Ahli 3' : 'Contoh situasi harian' },
+                { k: 'I', name: 'Imbas Kembali', sub: appState.mode === 'Kumpulan' ? 'Giliran Ahli 4' : 'Rumusan inti penutup' }
+            ];
+
+            area.innerHTML = `
+                <div class="bg-cafe-ink text-white rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] text-cafe-creamWarm block">Pemasa Cabaran Lisan</span>
+                        <span id="s7-t3-clock" class="font-display text-xl font-bold text-amber-300">${fmtTime(appState.timeLeft)}</span>
+                    </div>
+                    <button id="btn-t3-timer" onclick="toggleTimer(${topic.duration})" class="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-500 text-cafe-ink font-display font-bold text-xs cursor-pointer">
+                        ▶ Mula Masa
+                    </button>
+                </div>
+
+                <p class="text-xs font-bold text-cafe-woodDark">Tandakan setiap langkah selepas anda menyebutnya secara lisan untuk membancuh kopi:</p>
+
+                <div class="space-y-2">
+                    ${steps.map((s, idx) => `
+                        <button onclick="toggleT3Check(${idx})" id="s7-t3-btn-${idx}" class="min-h-[48px] w-full text-left p-2.5 rounded-xl bg-white border-2 border-cafe-ink/25 flex items-center justify-between cursor-pointer transition">
+                            <div>
+                                <strong class="font-display text-xs text-cafe-ink block">[${s.k}] ${s.name}</strong>
+                                <span class="text-[11px] text-cafe-woodDark">${s.sub}</span>
+                            </div>
+                            <span id="s7-t3-tag-${idx}" class="font-display font-bold text-xs px-2.5 py-1 rounded-lg bg-cafe-creamWarm text-cafe-ink">Belum</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function fmtTime(sec) {
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        }
+
+        function toggleTimer(dur) {
+            const btn = document.getElementById('btn-t3-timer');
+            if (appState.isTimerRunning) {
+                stopTimer();
+                btn.textContent = '▶ Sambung';
+            } else {
+                playClick();
+                if (appState.timeLeft <= 0) appState.timeLeft = dur;
+                appState.isTimerRunning = true;
+                btn.textContent = '⏸ Jeda';
+                appState.timerInterval = setInterval(() => {
+                    appState.timeLeft--;
+                    const f = fmtTime(appState.timeLeft);
+                    const c = document.getElementById('s7-t3-clock');
+                    if (c) c.textContent = f;
+                    document.getElementById('hud-timer').textContent = f;
+                    if (appState.timeLeft <= 0) {
+                        stopTimer();
+                        btn.textContent = '▶ Mula Semula';
+                        showToast('Masa tamat! Sila lengkapkan borang semakan.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            clearInterval(appState.timerInterval);
+            appState.isTimerRunning = false;
+        }
+
+        function toggleT3Check(idx) {
+            playPourSound();
+            appState.t3Checks[idx] = !appState.t3Checks[idx];
+            const btn = document.getElementById(`s7-t3-btn-${idx}`);
+            const tag = document.getElementById(`s7-t3-tag-${idx}`);
+
+            if (appState.t3Checks[idx]) {
+                btn.classList.remove('bg-white');
+                btn.classList.add('bg-cafe-pistachio');
+                tag.textContent = 'Selesai ✓';
+                tag.className = 'font-display font-bold text-xs px-2.5 py-1 rounded-lg bg-cafe-pistachioDark text-white';
+            } else {
+                btn.classList.add('bg-white');
+                btn.classList.remove('bg-cafe-pistachio');
+                tag.textContent = 'Belum';
+                tag.className = 'font-display font-bold text-xs px-2.5 py-1 rounded-lg bg-cafe-creamWarm text-cafe-ink';
+            }
+
+            const done = [];
+            ['K', 'O', 'P', 'I'].forEach((k, i) => { if (appState.t3Checks[i]) done.push(k); });
+            updateCupBrewProgress(done);
+            if (done.length === 4) {
+                playCafeBell();
+                updateScore(appState.score + 25);
+                document.getElementById('s7-eval-panel').classList.remove('hidden');
+            }
+        }
+
+        // Perakam Suara Lisan (Sokongan Automatik Safari iOS audio/mp4 & Android/Desktop audio/webm)
+        function resetRecorderUI() {
+            clearInterval(appState.recInterval);
+            appState.isRecording = false;
+            appState.recSeconds = 0;
+            document.getElementById('rec-eq').classList.remove('rec-active');
+            document.getElementById('rec-timer').textContent = '00:00';
+
+            const bStart = document.getElementById('btn-rec-start');
+            const bStop = document.getElementById('btn-rec-stop');
+            bStart.disabled = false;
+            bStart.classList.remove('opacity-50', 'cursor-not-allowed');
+            bStop.disabled = true;
+            bStop.className = 'min-h-[44px] px-3.5 py-2 rounded-xl bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs cursor-not-allowed';
+            document.getElementById('rec-playback-row').classList.add('hidden');
+        }
+
+        function getSupportedMimeType() {
+            if (typeof MediaRecorder === 'undefined') return '';
+            const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+            for (const t of types) {
+                if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
+            }
+            return '';
+        }
+
+        async function startRecording() {
+            if (appState.isRecording) return;
+            appState.audioChunks = [];
+            appState.recSeconds = 0;
+            appState.isRecording = true;
+
+            document.getElementById('rec-eq').classList.add('rec-active');
+            document.getElementById('rec-playback-row').classList.add('hidden');
+
+            const bStart = document.getElementById('btn-rec-start');
+            const bStop = document.getElementById('btn-rec-stop');
+            bStart.disabled = true;
+            bStart.classList.add('opacity-50', 'cursor-not-allowed');
+            bStop.disabled = false;
+            bStop.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-amber-400 text-cafe-ink font-display font-bold text-xs cursor-pointer';
+
+            appState.recInterval = setInterval(() => {
+                appState.recSeconds++;
+                document.getElementById('rec-timer').textContent = fmtTime(appState.recSeconds);
+            }, 1000);
+
+            try {
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    const mime = getSupportedMimeType();
+                    appState.mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+                    appState.mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) appState.audioChunks.push(e.data); };
+                    appState.mediaRecorder.onstop = () => {
+                        stream.getTracks().forEach(t => t.stop());
+                        const blobType = mime || 'audio/webm';
+                        const blob = new Blob(appState.audioChunks, { type: blobType });
+                        finishRecording(URL.createObjectURL(blob), false);
+                    };
+                    appState.mediaRecorder.start();
+                    showToast('Mikrofon aktif! Bertutur mengikut formula K-O-P-I.');
+                } else {
+                    throw new Error('Tidak disokong');
+                }
+            } catch (e) {
+                appState.mediaRecorder = null;
+                showToast('Mod Simulasi Latihan aktif. Teruskan bercakap dengan yakin!');
+            }
+        }
+
+        function stopRecording() {
+            if (!appState.isRecording) return;
+            appState.isRecording = false;
+            clearInterval(appState.recInterval);
+            document.getElementById('rec-eq').classList.remove('rec-active');
+
+            const bStart = document.getElementById('btn-rec-start');
+            const bStop = document.getElementById('btn-rec-stop');
+            bStart.disabled = false;
+            bStart.classList.remove('opacity-50', 'cursor-not-allowed');
+            bStop.disabled = true;
+            bStop.className = 'min-h-[44px] px-3.5 py-2 rounded-xl bg-cafe-woodDark text-cafe-woodLight font-display font-bold text-xs cursor-not-allowed';
+
+            if (appState.mediaRecorder && appState.mediaRecorder.state !== 'inactive') {
+                appState.mediaRecorder.stop();
+            } else {
+                finishRecording(buildSimWav(Math.max(2, appState.recSeconds)), true);
+            }
+        }
+
+        function finishRecording(url, isSim) {
+            const row = document.getElementById('rec-playback-row');
+            const player = document.getElementById('rec-player');
+            const title = document.getElementById('rec-playback-title');
+
+            player.src = url;
+            row.classList.remove('hidden');
+            const dur = fmtTime(appState.recSeconds);
+            title.textContent = isSim ? `Latihan lisan (${dur}) direkodkan:` : `Rakaman suara (${dur}) disimpan:`;
+
+            appState.recordings.push({
+                label: `Mod ${appState.mode} • Tahap ${appState.level} • Pusingan ${appState.round + 1} (${dur})`,
+                url: url
+            });
+
+            document.getElementById('s7-eval-panel').classList.remove('hidden');
+            updateScore(appState.score + 10);
+            showToast('Rakaman suara disimpan (+10 markah)! Semak borang penilaian.');
+        }
+
+        function buildSimWav(seconds) {
+            const sr = 8000, n = Math.min(seconds, 3) * sr;
+            const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+            const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+            ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+            v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+            v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true);
+            v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true);
+            for (let i = 0; i < n; i++) {
+                const env = i < 2000 ? Math.sin((i / 2000) * Math.PI) : 0;
+                v.setInt16(44 + i * 2, Math.sin((2 * Math.PI * 523.25 * i) / sr) * 0.25 * env * 32767, true);
+            }
+            return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+        }
+
+        // Semakan & Pusingan Seterusnya
+        function resetEvalPanel() {
+            document.getElementById('s7-eval-panel').classList.add('hidden');
+            document.getElementById('s7-sample-box').classList.add('hidden');
+            document.getElementById('s7-eval-feedback').classList.add('hidden');
+            document.querySelectorAll('.eval-cb').forEach(cb => cb.checked = false);
+        }
+
+        function toggleSampleBox() {
+            playClick();
+            document.getElementById('s7-sample-box').classList.toggle('hidden');
+        }
+
+        function confirmEvaluation() {
+            const cbs = document.querySelectorAll('.eval-cb');
+            let cnt = 0;
+            const miss = [];
+            const names = { K: 'Pendapat (K)', O: 'Alasan (O)', P: 'Contoh (P)', I: 'Imbas Kembali (I)', L: 'Intonasi Lisan' };
+            cbs.forEach(cb => { if (cb.checked) cnt++; else miss.push(names[cb.value]); });
+
+            const fb = document.getElementById('s7-eval-feedback');
+            fb.classList.remove('hidden');
+            updateScore(appState.score + cnt * 2);
+
+            if (cnt === 5) {
+                playCafeBell();
+                fb.className = 'mt-2 rounded-xl p-2.5 bg-emerald-100 border border-emerald-600 text-emerald-950 text-xs font-semibold';
+                fb.textContent = 'Cemerlang (5/5)! Semua kriteria K-O-P-I terpenuhi. Klik butang hidangkan kopi di bawah!';
+            } else {
+                playClick();
+                fb.className = 'mt-2 rounded-xl p-2.5 bg-amber-100 border border-amber-600 text-amber-950 text-xs';
+                fb.textContent = `Semakan: ${cnt}/5 kriteria dicapai. Perbaiki bahagian: ${miss.join(', ')}.`;
+            }
+        }
+
+        function serveCoffeeToCustomer() {
+            playApplause();
+            document.getElementById('s7-customer-mouth').setAttribute('d', 'M195 104C201 114 213 114 219 104Z');
+
+            if (appState.round < 2) {
+                showToast(`Pesanan Pusingan ${appState.round + 1} selesai! Pelanggan seterusnya tiba...`);
+                setTimeout(() => {
+                    appState.round++;
+                    loadCurrentRound();
+                }, 900);
+            } else {
+                showToast('Ketiga-tiga pesanan selesai! Menuju ke pentas ganjaran...');
+                setTimeout(() => finishGame(), 900);
+            }
+        }
+
+        function finishGame() {
+            stopTimer();
+            if (appState.isRecording) stopRecording();
+            if (appState.score === 0) updateScore(75);
+
+            const titleEl = document.getElementById('reward-title');
+            const starsEl = document.getElementById('reward-stars');
+            if (appState.score >= 85) {
+                titleEl.textContent = 'Barista Bijak Bertutur!';
+                starsEl.textContent = '★★★ Cemerlang';
+            } else if (appState.score >= 55) {
+                titleEl.textContent = 'Barista Idea Kreatif!';
+                starsEl.textContent = '★★☆ Baik';
+            } else {
+                titleEl.textContent = 'Pelatih Kopi Berpotensi!';
+                starsEl.textContent = '★☆☆ Memuaskan';
+            }
+
+            const lvlNames = { 1: 'Tahap 1 (Rendah)', 2: 'Tahap 2 (Sederhana)', 3: 'Tahap 3 (Tinggi)' };
+            document.getElementById('reward-mod-lvl').textContent = `${appState.mode} • ${lvlNames[appState.level]}`;
+            document.getElementById('reward-marks').textContent = `${appState.score} / 100`;
+
+            const recBox = document.getElementById('reward-rec-box');
+            const recList = document.getElementById('reward-rec-list');
+            if (appState.recordings.length > 0) {
+                recBox.classList.remove('hidden');
+                recList.innerHTML = appState.recordings.map((r, i) => `
+                    <div class="bg-cafe-woodDark border border-cafe-woodLight rounded-xl p-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+                        <span class="text-xs text-cafe-cream font-semibold">Rakaman #${i + 1}: ${r.label}</span>
+                        <audio controls playsinline src="${r.url}" class="w-full sm:w-56 h-8"></audio>
+                    </div>
+                `).join('');
+            } else {
+                recBox.classList.add('hidden');
+            }
+
+            navigateTo(8);
+        }
+    </script>
+</body>
+</html>
